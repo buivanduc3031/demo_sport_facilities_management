@@ -1,0 +1,138 @@
+.banner-section {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 3rem;
+}
+
+.banner-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.banner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+.banner-content {
+  color: white;
+  z-index: 2;
+  position: relative;
+}
+
+.banner-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  animation: slideInLeft 0.8s ease;
+}
+
+.banner-subtitle {
+  font-size: 1.3rem;
+  margin-bottom: 2rem;
+  opacity: 0.95;
+  animation: slideInLeft 1s ease 0.2s both;
+  line-height: 1.6;
+}
+
+.banner-buttons {
+  animation: slideInLeft 1.2s ease 0.4s both;
+}
+
+.btn-banner-primary,
+.btn-banner-secondary {
+  font-size: 1.1rem;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn-banner-primary {
+  background: linear-gradient(135deg, #00d4ff 0%, #00a8cc 100%);
+  color: white;
+}
+
+.btn-banner-primary:hover {
+  background: linear-gradient(135deg, #00e5ff 0%, #00b8e6 100%);
+  box-shadow: 0 10px 25px rgba(0, 212, 255, 0.3);
+  color: white;
+}
+
+.btn-banner-secondary {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2px solid white;
+}
+
+.btn-banner-secondary:hover {
+  background: white;
+  color: #667eea;
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.3);
+}
+
+.banner-image {
+  z-index: 2;
+  position: relative;
+}
+
+.banner-icon {
+  font-size: 8rem;
+  animation: bounce 2s infinite;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@media (max-width: 768px) {
+  .banner-title {
+    font-size: 2rem;
+  }
+
+  .banner-subtitle {
+    font-size: 1rem;
+  }
+
+  .banner-icon {
+    font-size: 4rem;
+  }
+
+  .banner-section {
+    min-height: 300px;
+  }
+}

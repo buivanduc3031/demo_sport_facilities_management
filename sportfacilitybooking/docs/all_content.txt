@@ -1,0 +1,1551 @@
+
+
+================================================================================
+FILE: api-design.docx
+================================================================================
+
+SPORTS FACILITY BOOKING SYSTEM
+API Design Documentation
+1. Quy Ước Chung
+1.1 Cấu Trúc Response Chuẩn
+Mọi API đều trả về JSON theo cấu trúc thống nhất: { success, data, message, timestamp }
+1.2 HTTP Status Codes
+1.3 Authentication
+Header bắt buộc với API cần xác thực: Authorization: Bearer <JWT_TOKEN>
+2. Tổng Hợp Danh Sách API
+Tổng cộng 38 APIs chia thành 11 nhóm. Ký hiệu * trong cột Request là trường bắt buộc.
+Tài liệu | API Design Documentation v1.0
+Tổng số API | 38 APIs chia thành 11 nhóm chức năng
+Chuẩn | RESTful API — JSON Request/Response
+Xác thực | JWT Bearer Token (Authorization: Bearer <token>)
+Base URL | http://localhost:8080  (development)
+Content-Type | application/json
+Công nghệ test | Postman Collection + JUnit 5 + Mockito
+Loại Response | Cấu Trúc JSON
+✅ Success Response | { "success": true, "data": { ... }, "message": "Thành công", "timestamp": "2025-02-10T10:30:00Z" }
+❌ Error Response | { "success": false, "data": null, "error": { "code": "BOOKING_CONFLICT", "message": "Khung giờ đã được đặt" }, "timestamp": "2025-02-10T10:30:00Z" }
+📄 Paginated Response | { "success": true, "data": { "content": [...], "totalPages": 5, "totalElements": 48, "currentPage": 0, "pageSize": 10 } }
+Status Code | Ý Nghĩa | Ví Dụ
+200 OK | Thành công, trả về dữ liệu | GET, PUT, PATCH thành công
+201 Created | Tạo mới thành công | POST thành công
+204 No Content | Thành công, không có data | DELETE thành công
+400 Bad Request | Dữ liệu gửi lên không hợp lệ | Thiếu field, sai định dạng
+401 Unauthorized | Chưa xác thực hoặc token hết hạn | Thiếu/sai JWT token
+403 Forbidden | Không có quyền thực hiện | Sai role, không phải chủ sở hữu
+404 Not Found | Resource không tồn tại | ID không hợp lệ
+409 Conflict | Xung đột dữ liệu | Email trùng, booking trùng giờ
+500 Internal Server Error | Lỗi server không mong muốn | Exception chưa xử lý
+Auth Level | Điều Kiện | Ví Dụ API
+Public | Không cần token. Mở cho tất cả người dùng. | Tìm kiếm sân, xem chi tiết, xem lịch trống
+CUSTOMER | JWT token với role = CUSTOMER | Đặt sân, hủy sân, đánh giá
+OWNER | JWT token với role = OWNER, kiểm tra ownership | Quản lý sân, xác nhận booking, check-in
+ADMIN | JWT token với role = ADMIN | Duyệt cơ sở, quản lý người dùng, báo cáo
+CUSTOMER / OWNER / ADMIN | Bất kỳ role nào đã đăng nhập | Xem profile, thông báo
+# | API ID | Method | Endpoint | Tên API | Auth
+G1  Authentication & User  [UC-01, UC-02, UC-03] | G1  Authentication & User  [UC-01, UC-02, UC-03] | G1  Authentication & User  [UC-01, UC-02, UC-03] | G1  Authentication & User  [UC-01, UC-02, UC-03] | G1  Authentication & User  [UC-01, UC-02, UC-03] | G1  Authentication & User  [UC-01, UC-02, UC-03]
+1 | API-01 | POST | /api/auth/register | Đăng Ký Tài Khoản | Public
+2 | API-02 | POST | /api/auth/login | Đăng Nhập | Public
+3 | API-03 | GET | /api/users/me | Lấy Thông Tin Profile | ADMIN
+4 | API-04 | PUT | /api/users/me | Cập Nhật Profile | ADMIN
+G2  Sport Types (Loại Sân)  [FR-30, UC-14] | G2  Sport Types (Loại Sân)  [FR-30, UC-14] | G2  Sport Types (Loại Sân)  [FR-30, UC-14] | G2  Sport Types (Loại Sân)  [FR-30, UC-14] | G2  Sport Types (Loại Sân)  [FR-30, UC-14] | G2  Sport Types (Loại Sân)  [FR-30, UC-14]
+5 | API-05 | GET | /api/sport-types | Danh Sách Loại Sân | Public
+6 | API-06 | POST | /api/sport-types | Tạo Loại Sân Mới | ADMIN
+7 | API-07 | PUT | /api/sport-types/{id} | Cập Nhật Loại Sân | ADMIN
+G3  Facilities (Cơ Sở Thể Thao)  [UC-03, UC-04, UC-08, UC-12] | G3  Facilities (Cơ Sở Thể Thao)  [UC-03, UC-04, UC-08, UC-12] | G3  Facilities (Cơ Sở Thể Thao)  [UC-03, UC-04, UC-08, UC-12] | G3  Facilities (Cơ Sở Thể Thao)  [UC-03, UC-04, UC-08, UC-12] | G3  Facilities (Cơ Sở Thể Thao)  [UC-03, UC-04, UC-08, UC-12] | G3  Facilities (Cơ Sở Thể Thao)  [UC-03, UC-04, UC-08, UC-12]
+8 | API-08 | GET | /api/facilities | Tìm Kiếm & Danh Sách Cơ Sở | Public
+9 | API-09 | GET | /api/facilities/{id} | Chi Tiết Cơ Sở | Public
+10 | API-10 | POST | /api/facilities | Tạo Cơ Sở Mới (Chủ Sân) | OWNER
+11 | API-11 | PUT | /api/facilities/{id} | Cập Nhật Cơ Sở (Chủ Sân) | OWNER
+12 | API-12 | PATCH | /api/facilities/{id}/status | Duyệt / Đình Chỉ Cơ Sở (Admin) | ADMIN
+G4  Courts (Sân)  [UC-08, UC-09] | G4  Courts (Sân)  [UC-08, UC-09] | G4  Courts (Sân)  [UC-08, UC-09] | G4  Courts (Sân)  [UC-08, UC-09] | G4  Courts (Sân)  [UC-08, UC-09] | G4  Courts (Sân)  [UC-08, UC-09]
+13 | API-13 | GET | /api/facilities/{facilityId}/courts | Danh Sách Sân Theo Cơ Sở | Public
+14 | API-14 | POST | /api/facilities/{facilityId}/courts | Tạo Sân Mới | OWNER
+15 | API-15 | PUT | /api/courts/{id} | Cập Nhật Thông Tin Sân | OWNER
+G5  Time Slots (Khung Giờ & Giá)  [UC-09] | G5  Time Slots (Khung Giờ & Giá)  [UC-09] | G5  Time Slots (Khung Giờ & Giá)  [UC-09] | G5  Time Slots (Khung Giờ & Giá)  [UC-09] | G5  Time Slots (Khung Giờ & Giá)  [UC-09] | G5  Time Slots (Khung Giờ & Giá)  [UC-09]
+16 | API-16 | GET | /api/courts/{courtId}/time-slots | Danh Sách Khung Giờ Của Sân | Public
+17 | API-17 | POST | /api/courts/{courtId}/time-slots | Tạo Khung Giờ & Giá | OWNER
+18 | API-18 | PUT | /api/time-slots/{id} | Cập Nhật Khung Giờ | OWNER
+G6  Availability (Lịch Trống)  [UC-04] | G6  Availability (Lịch Trống)  [UC-04] | G6  Availability (Lịch Trống)  [UC-04] | G6  Availability (Lịch Trống)  [UC-04] | G6  Availability (Lịch Trống)  [UC-04] | G6  Availability (Lịch Trống)  [UC-04]
+19 | API-19 | GET | /api/courts/{courtId}/availability | Lịch Trống Của Sân Theo Ngày | Public
+G7  Bookings (Đặt Sân)  [UC-05, UC-06, UC-10, UC-11] | G7  Bookings (Đặt Sân)  [UC-05, UC-06, UC-10, UC-11] | G7  Bookings (Đặt Sân)  [UC-05, UC-06, UC-10, UC-11] | G7  Bookings (Đặt Sân)  [UC-05, UC-06, UC-10, UC-11] | G7  Bookings (Đặt Sân)  [UC-05, UC-06, UC-10, UC-11] | G7  Bookings (Đặt Sân)  [UC-05, UC-06, UC-10, UC-11]
+20 | API-20 | POST | /api/bookings | Tạo Booking Mới | CUST
+21 | API-21 | GET | /api/bookings/my | Lịch Sử Đặt Sân Của Tôi | CUST
+22 | API-22 | GET | /api/bookings/{id} | Chi Tiết Booking | ADMIN
+23 | API-23 | PATCH | /api/bookings/{id}/cancel | Hủy Booking | CUST
+24 | API-24 | PATCH | /api/bookings/{id}/confirm | Xác Nhận Booking (Chủ Sân) | OWNER
+25 | API-25 | PATCH | /api/bookings/{id}/reject | Từ Chối Booking (Chủ Sân) | OWNER
+26 | API-26 | POST | /api/bookings/{id}/checkin | Check-In Khách (Chủ Sân) | OWNER
+27 | API-27 | GET | /api/facilities/{facilityId}/bookings | Danh Sách Booking Của Cơ Sở | OWNER
+G8  Payments & VNPay  [UC-05, UC-06] | G8  Payments & VNPay  [UC-05, UC-06] | G8  Payments & VNPay  [UC-05, UC-06] | G8  Payments & VNPay  [UC-05, UC-06] | G8  Payments & VNPay  [UC-05, UC-06] | G8  Payments & VNPay  [UC-05, UC-06]
+28 | API-28 | GET | /api/payments/vnpay/return | VNPay Return URL (Redirect) | ALL
+29 | API-29 | POST | /api/payments/vnpay/ipn | VNPay IPN (Instant Payment Notification) | ALL
+G9  Reviews (Đánh Giá)  [UC-07] | G9  Reviews (Đánh Giá)  [UC-07] | G9  Reviews (Đánh Giá)  [UC-07] | G9  Reviews (Đánh Giá)  [UC-07] | G9  Reviews (Đánh Giá)  [UC-07] | G9  Reviews (Đánh Giá)  [UC-07]
+30 | API-30 | POST | /api/reviews | Tạo Đánh Giá | CUST
+31 | API-31 | GET | /api/facilities/{facilityId}/reviews | Đánh Giá Của Cơ Sở | Public
+32 | API-32 | PATCH | /api/reviews/{id}/reply | Phản Hồi Đánh Giá (Chủ Sân) | OWNER
+G10  Admin Management  [UC-12, UC-13, UC-14] | G10  Admin Management  [UC-12, UC-13, UC-14] | G10  Admin Management  [UC-12, UC-13, UC-14] | G10  Admin Management  [UC-12, UC-13, UC-14] | G10  Admin Management  [UC-12, UC-13, UC-14] | G10  Admin Management  [UC-12, UC-13, UC-14]
+33 | API-33 | GET | /api/admin/facilities | Danh Sách Cơ Sở (Admin) | ADMIN
+34 | API-34 | GET | /api/admin/owners | Danh Sách Chủ Sân (Admin) | ADMIN
+35 | API-35 | PATCH | /api/admin/users/{id}/status | Khóa / Mở Khóa Tài Khoản (Admin) | ADMIN
+36 | API-36 | GET | /api/admin/reports/commission | Báo Cáo Hoa Hồng (Admin) | ADMIN
+G11  Notifications (Thông Báo)  [FR-13, FR-25] | G11  Notifications (Thông Báo)  [FR-13, FR-25] | G11  Notifications (Thông Báo)  [FR-13, FR-25] | G11  Notifications (Thông Báo)  [FR-13, FR-25] | G11  Notifications (Thông Báo)  [FR-13, FR-25] | G11  Notifications (Thông Báo)  [FR-13, FR-25]
+37 | API-37 | GET | /api/notifications | Danh Sách Thông Báo | ADMIN
+38 | API-38 | PATCH | /api/notifications/{id}/read | Đánh Dấu Thông Báo Đã Đọc | ADMIN
+
+
+================================================================================
+FILE: database-design (1).docx
+================================================================================
+
+⚽  SPORTS FACILITY BOOKING SYSTEM
+Database Design Document
+Phiên bản: 1.0  |  Ngày: 2025  |  Công nghệ: Azure SQL Database + Spring Boot
+1. Tổng Quan Database
+Database gồm 12 bảng, thiết kế theo chuẩn 3NF, sử dụng Azure SQL Database. Ngôn ngữ cột: Tiếng Anh. Encoding: UTF-8 / NVARCHAR cho tiếng Việt.
+1.1 Danh Sách Bảng
+1.2 Quan Hệ Giữa Các Bảng (Foreign Keys)
+1.3 Booking Status Flow
+PENDING_PAYMENT → (thanh toán VNPay) → PENDING_CONFIRM → (chủ sân xác nhận) → CONFIRMED → (check-in) → CHECKED_IN → COMPLETED
+                                                        ↘ REJECTED (chủ sân từ chối)   ↘ CANCELLED (hủy trước X giờ)
+2. Chi Tiết Từng Bảng
+2.1. Bảng: users
+📋 Lưu trữ thông tin tài khoản của tất cả người dùng trong hệ thống (khách hàng, chủ sân, admin).
+Schema:
+Dữ liệu mẫu:
+2.2. Bảng: sport_types
+📋 Danh mục các loại môn thể thao được hỗ trợ trên nền tảng. Admin quản lý bảng này.
+Schema:
+Dữ liệu mẫu:
+2.3. Bảng: facilities
+📋 Thông tin về cơ sở/khu thể thao của chủ sân. Một chủ sân có thể có nhiều cơ sở tại nhiều địa điểm khác nhau.
+Schema:
+Dữ liệu mẫu:
+2.4. Bảng: facility_images
+📋 Lưu danh sách ảnh (gallery) của từng cơ sở thể thao.
+Schema:
+Dữ liệu mẫu:
+2.5. Bảng: courts
+📋 Thông tin từng sân cụ thể trong một cơ sở. Một cơ sở có thể có nhiều sân của các loại môn khác nhau.
+Schema:
+Dữ liệu mẫu:
+2.6. Bảng: time_slots
+📋 Cấu hình các khung giờ và giá tiền cho từng sân. Chủ sân thiết lập bảng này. Một sân có thể có nhiều khung giờ với giá khác nhau (giờ vàng, giờ thường).
+Schema:
+Dữ liệu mẫu:
+2.7. Bảng: bookings
+📋 Lưu toàn bộ thông tin đặt sân của khách hàng – đây là bảng trung tâm của hệ thống.
+Schema:
+Dữ liệu mẫu:
+2.8. Bảng: payments
+📋 Lưu thông tin giao dịch thanh toán qua VNPay. Mỗi booking có thể có nhiều payment (đặt cọc + hoàn tiền).
+Schema:
+Dữ liệu mẫu:
+2.9. Bảng: check_ins
+📋 Ghi nhận thời điểm chủ sân xác nhận khách đã đến và sử dụng sân (check-in).
+Schema:
+Dữ liệu mẫu:
+2.10. Bảng: reviews
+📋 Đánh giá của khách hàng về cơ sở thể thao sau khi hoàn thành booking. Chỉ cho phép đánh giá sau khi sân đã được sử dụng (status = COMPLETED).
+Schema:
+Dữ liệu mẫu:
+2.11. Bảng: facility_approval_logs
+📋 Lịch sử duyệt/từ chối cơ sở thể thao của Admin. Mỗi lần Admin thay đổi trạng thái cơ sở đều được ghi lại.
+Schema:
+Dữ liệu mẫu:
+2.12. Bảng: notifications
+📋 Thông báo trong hệ thống gửi đến người dùng (đặt sân thành công, xác nhận, hủy, …).
+Schema:
+Dữ liệu mẫu:
+3. Quyết Định Thiết Kế
+Tên Bảng | Mô Tả
+users | Tài khoản người dùng (Customer / Owner / Admin)
+sport_types | Danh mục loại môn thể thao
+facilities | Cơ sở thể thao của chủ sân
+facility_images | Ảnh gallery của cơ sở
+courts | Sân cụ thể trong từng cơ sở
+time_slots | Khung giờ & giá tiền do chủ sân cấu hình
+bookings | Lịch đặt sân của khách hàng (bảng trung tâm)
+payments | Giao dịch thanh toán VNPay (đặt cọc & hoàn tiền)
+check_ins | Xác nhận khách đến sân (chủ sân thực hiện)
+reviews | Đánh giá sau khi sử dụng sân
+facility_approval_logs | Lịch sử Admin duyệt/từ chối cơ sở
+notifications | Thông báo trong hệ thống
+Từ Bảng (FK) |  | Đến Bảng (PK) | Ý Nghĩa
+facilities.owner_id | → | users.id | Chủ sân sở hữu cơ sở
+facility_images.facility_id | → | facilities.id | Ảnh thuộc cơ sở
+courts.facility_id | → | facilities.id | Sân thuộc cơ sở
+courts.sport_type_id | → | sport_types.id | Sân thuộc loại môn
+time_slots.court_id | → | courts.id | Khung giờ áp dụng cho sân
+bookings.customer_id | → | users.id | Khách hàng đặt sân
+bookings.court_id | → | courts.id | Booking đặt sân nào
+bookings.time_slot_id | → | time_slots.id | Booking chọn khung giờ nào
+payments.booking_id | → | bookings.id | Thanh toán cho booking nào
+check_ins.booking_id | → | bookings.id | Check-in cho booking (UNIQUE)
+check_ins.checked_by | → | users.id | Chủ sân thực hiện check-in
+reviews.booking_id | → | bookings.id | Đánh giá cho booking (UNIQUE)
+reviews.customer_id | → | users.id | Khách hàng viết đánh giá
+reviews.facility_id | → | facilities.id | Cơ sở được đánh giá
+facility_approval_logs.facility_id | → | facilities.id | Cơ sở được duyệt
+facility_approval_logs.admin_id | → | users.id | Admin thực hiện duyệt
+notifications.user_id | → | users.id | Người nhận thông báo
+Key | Column Name | Data Type | Nullable | Description (Mô tả)
+PK | id | BIGINT IDENTITY | NO | Khóa chính, tự tăng – định danh duy nhất cho mỗi người dùng
+ | full_name | NVARCHAR(100) | NO | Họ và tên đầy đủ của người dùng
+ | email | VARCHAR(150) | NO | Địa chỉ email – dùng để đăng nhập, phải duy nhất
+ | password_hash | VARCHAR(255) | NO | Mật khẩu đã được mã hóa bằng BCrypt
+ | phone | VARCHAR(15) | YES | Số điện thoại liên hệ
+ | role | VARCHAR(20) | NO | Vai trò: 'CUSTOMER' | 'OWNER' | 'ADMIN'
+ | is_active | BIT | NO | 1 = tài khoản đang hoạt động, 0 = bị khóa/vô hiệu hóa
+ | avatar_url | VARCHAR(500) | YES | URL ảnh đại diện của người dùng
+ | created_at | DATETIME | NO | Thời điểm tài khoản được tạo
+ | updated_at | DATETIME | YES | Thời điểm cập nhật thông tin lần cuối
+id | full_name | email | phone | role | is_active | created_at
+1 | Nguyễn Văn An | an.nguyen@gmail.com | 0901234567 | CUSTOMER | 1 | 2025-01-10 08:00:00
+2 | Trần Thị Bình | binh.tran@gmail.com | 0912345678 | CUSTOMER | 1 | 2025-01-12 09:30:00
+3 | Lê Hoàng Minh | minh.le@gmail.com | 0923456789 | OWNER | 1 | 2025-01-15 10:00:00
+4 | Phạm Quốc Dũng | dung.pham@gmail.com | 0934567890 | OWNER | 1 | 2025-01-18 11:00:00
+5 | Admin Hệ Thống | admin@sportbook.vn | 0800000001 | ADMIN | 1 | 2025-01-01 00:00:00
+Key | Column Name | Data Type | Nullable | Description (Mô tả)
+PK | id | INT IDENTITY | NO | Khóa chính, tự tăng
+ | name | NVARCHAR(100) | NO | Tên loại sân, ví dụ: Bóng đá 5 người, Cầu lông, Bóng rổ
+ | description | NVARCHAR(500) | YES | Mô tả chi tiết về loại sân thể thao
+ | icon_url | VARCHAR(500) | YES | URL icon/hình ảnh đại diện cho loại sân
+ | is_active | BIT | NO | 1 = loại sân đang được sử dụng, 0 = ẩn khỏi danh sách
+ | created_at | DATETIME | NO | Thời điểm tạo danh mục
+id | name | description | is_active
+1 | Bóng đá 5 người | Sân bóng đá mini cho 5 vs 5 người | 1
+2 | Bóng đá 7 người | Sân bóng đá cho 7 vs 7 người | 1
+3 | Cầu lông | Sân cầu lông tiêu chuẩn | 1
+4 | Bóng rổ | Sân bóng rổ trong nhà | 1
+5 | Tennis | Sân tennis tiêu chuẩn | 1
+6 | Bóng chuyền | Sân bóng chuyền trong/ngoài nhà | 1
+7 | Pickleball | Sân Pickleball tiêu chuẩn | 1
+Key | Column Name | Data Type | Nullable | Description (Mô tả)
+PK | id | BIGINT IDENTITY | NO | Khóa chính, tự tăng
+FK | owner_id | BIGINT | NO | FK → users.id – chủ sở hữu cơ sở này
+ | name | NVARCHAR(200) | NO | Tên cơ sở thể thao, ví dụ: Sân thể thao Phú Thọ
+ | address | NVARCHAR(500) | NO | Địa chỉ đầy đủ của cơ sở
+ | district | NVARCHAR(100) | NO | Quận/huyện nơi cơ sở tọa lạc (dùng để lọc tìm kiếm)
+ | city | NVARCHAR(100) | NO | Thành phố/tỉnh
+ | latitude | DECIMAL(10,7) | YES | Vĩ độ GPS để hiển thị bản đồ
+ | longitude | DECIMAL(10,7) | YES | Kinh độ GPS để hiển thị bản đồ
+ | phone | VARCHAR(15) | YES | Số điện thoại liên hệ của cơ sở
+ | description | NVARCHAR(1000) | YES | Mô tả chung về tiện ích, dịch vụ của cơ sở
+ | open_time | TIME | NO | Giờ mở cửa hàng ngày, ví dụ: 06:00
+ | close_time | TIME | NO | Giờ đóng cửa hàng ngày, ví dụ: 22:00
+ | status | VARCHAR(20) | NO | Trạng thái: 'PENDING' | 'APPROVED' | 'REJECTED' | 'SUSPENDED'
+ | commission_rate | DECIMAL(5,2) | NO | Tỷ lệ % hoa hồng Admin thu trên mỗi giao dịch, ví dụ: 5.00 = 5%
+ | cancel_before_hours | INT | NO | Số giờ trước khi thi đấu được phép hủy để hoàn 100% tiền đặt cọc
+ | auto_confirm | BIT | NO | 1 = tự động xác nhận đặt sân sau thanh toán; 0 = chủ sân xác nhận thủ công
+ | avg_rating | DECIMAL(3,2) | YES | Điểm đánh giá trung bình (tính tự động từ bảng reviews)
+ | total_reviews | INT | NO | Tổng số lượt đánh giá đã nhận được
+ | cover_image_url | VARCHAR(500) | YES | URL ảnh bìa đại diện cho cơ sở
+ | created_at | DATETIME | NO | Thời điểm cơ sở được đăng ký vào hệ thống
+ | updated_at | DATETIME | YES | Thời điểm cập nhật thông tin lần cuối
+id | owner_id | name | district | city | status | commission_rate | cancel_before_hours | auto_confirm | avg_rating
+1 | 3 | Sân Thể Thao Phú Thọ | Quận 11 | TP.HCM | APPROVED | 5.00 | 24 | 0 | 4.50
+2 | 3 | Sân Mini Lê Đại Hành | Quận 11 | TP.HCM | APPROVED | 5.00 | 12 | 1 | 4.20
+3 | 4 | Cầu Lông Thủ Đức | TP. Thủ Đức | TP.HCM | APPROVED | 5.00 | 2 | 1 | 4.70
+4 | 4 | Sân Tennis Bình Thạnh | Bình Thạnh | TP.HCM | PENDING | 5.00 | 24 | 0 | 0.00
+Key | Column Name | Data Type | Nullable | Description (Mô tả)
+PK | id | BIGINT IDENTITY | NO | Khóa chính, tự tăng
+FK | facility_id | BIGINT | NO | FK → facilities.id – ảnh thuộc cơ sở nào
+ | image_url | VARCHAR(500) | NO | URL ảnh lưu trên cloud storage (Azure Blob, S3…)
+ | is_primary | BIT | NO | 1 = ảnh chính (thumbnail), chỉ có 1 ảnh primary mỗi cơ sở
+ | sort_order | INT | NO | Thứ tự hiển thị trong gallery (0 = đầu tiên)
+ | created_at | DATETIME | NO | Thời điểm ảnh được upload
+id | facility_id | image_url | is_primary | sort_order
+1 | 1 | https://cdn.sportbook.vn/f1_main.jpg | 1 | 0
+2 | 1 | https://cdn.sportbook.vn/f1_view2.jpg | 0 | 1
+3 | 2 | https://cdn.sportbook.vn/f2_main.jpg | 1 | 0
+4 | 3 | https://cdn.sportbook.vn/f3_main.jpg | 1 | 0
+Key | Column Name | Data Type | Nullable | Description (Mô tả)
+PK | id | BIGINT IDENTITY | NO | Khóa chính, tự tăng
+FK | facility_id | BIGINT | NO | FK → facilities.id – sân thuộc cơ sở nào
+FK | sport_type_id | INT | NO | FK → sport_types.id – loại môn thể thao của sân
+ | name | NVARCHAR(100) | NO | Tên sân, ví dụ: Sân A, Sân số 1, Sân cầu lông 02
+ | description | NVARCHAR(500) | YES | Mô tả đặc điểm sân (mặt cỏ nhân tạo, có mái che, ánh sáng…)
+ | surface_type | NVARCHAR(50) | YES | Loại mặt sân: 'Cỏ nhân tạo' | 'Sàn gỗ' | 'Sân xi măng' | 'Sàn cao su'
+ | is_indoor | BIT | NO | 1 = sân trong nhà (có mái), 0 = sân ngoài trời
+ | is_active | BIT | NO | 1 = sân đang hoạt động, 0 = tạm đóng (bảo trì…)
+ | created_at | DATETIME | NO | Thời điểm sân được thêm vào hệ thống
+id | facility_id | sport_type_id | name | surface_type | is_indoor | is_active
+1 | 1 | 1 | Sân A | Cỏ nhân tạo | 0 | 1
+2 | 1 | 1 | Sân B | Cỏ nhân tạo | 0 | 1
+3 | 2 | 1 | Sân Mini 1 | Cỏ nhân tạo | 1 | 1
+4 | 3 | 3 | Sân Cầu Lông 01 | Sàn gỗ | 1 | 1
+5 | 3 | 3 | Sân Cầu Lông 02 | Sàn gỗ | 1 | 1
+Key | Column Name | Data Type | Nullable | Description (Mô tả)
+PK | id | BIGINT IDENTITY | NO | Khóa chính, tự tăng
+FK | court_id | BIGINT | NO | FK → courts.id – khung giờ áp dụng cho sân nào
+ | day_of_week | TINYINT | YES | Ngày trong tuần áp dụng: 0=Chủ nhật, 1=Thứ 2 … 6=Thứ 7; NULL = áp dụng tất cả các ngày
+ | start_time | TIME | NO | Giờ bắt đầu của khung giờ, ví dụ: 06:00
+ | end_time | TIME | NO | Giờ kết thúc của khung giờ, ví dụ: 08:00
+ | price | DECIMAL(12,0) | NO | Giá thuê sân cho khung giờ này (đơn vị: VNĐ)
+ | deposit_rate | DECIMAL(5,2) | NO | Tỷ lệ % đặt cọc VNPay, ví dụ: 30.00 = phải cọc 30% tổng tiền
+ | is_active | BIT | NO | 1 = khung giờ đang áp dụng, 0 = tạm ngưng
+id | court_id | day_of_week | start_time | end_time | price | deposit_rate
+1 | 1 | NULL | 06:00 | 08:00 | 150000 | 30.00
+2 | 1 | NULL | 08:00 | 17:00 | 200000 | 30.00
+3 | 1 | NULL | 17:00 | 22:00 | 350000 | 50.00
+4 | 4 | 6 | 06:00 | 22:00 | 120000 | 30.00
+5 | 4 | 0 | 06:00 | 22:00 | 150000 | 30.00
+6 | 5 | NULL | 06:00 | 22:00 | 100000 | 30.00
+Key | Column Name | Data Type | Nullable | Description (Mô tả)
+PK | id | BIGINT IDENTITY | NO | Khóa chính, tự tăng
+ | booking_code | VARCHAR(20) | NO | Mã đặt sân duy nhất để tra cứu, định dạng: SB-YYYYMMDD-XXXXX
+FK | customer_id | BIGINT | NO | FK → users.id – khách hàng thực hiện đặt sân
+FK | court_id | BIGINT | NO | FK → courts.id – sân được đặt
+FK | time_slot_id | BIGINT | NO | FK → time_slots.id – khung giờ được đặt
+ | booking_date | DATE | NO | Ngày thi đấu (ngày muốn thuê sân)
+ | start_time | TIME | NO | Giờ bắt đầu thực tế (lưu lại tại thời điểm đặt để tránh thay đổi cấu hình)
+ | end_time | TIME | NO | Giờ kết thúc thực tế
+ | total_price | DECIMAL(12,0) | NO | Tổng tiền thuê sân (VNĐ)
+ | deposit_amount | DECIMAL(12,0) | NO | Số tiền đặt cọc phải thanh toán qua VNPay (VNĐ)
+ | commission_amount | DECIMAL(12,0) | NO | Số tiền hoa hồng Admin thu được từ giao dịch này (VNĐ)
+ | status | VARCHAR(20) | NO | Trạng thái: 'PENDING_PAYMENT' | 'PENDING_CONFIRM' | 'CONFIRMED' | 'CHECKED_IN' | 'COMPLETED' | 'CANCELLED' | 'REJECTED'
+ | note | NVARCHAR(500) | YES | Ghi chú thêm của khách hàng khi đặt sân
+ | cancelled_at | DATETIME | YES | Thời điểm hủy đặt sân (nếu có)
+ | cancel_reason | NVARCHAR(500) | YES | Lý do hủy đặt sân
+ | created_at | DATETIME | NO | Thời điểm tạo booking
+ | updated_at | DATETIME | YES | Thời điểm cập nhật booking lần cuối
+id | booking_code | customer_id | court_id | booking_date | start_time | end_time | total_price | deposit_amount | status
+1 | SB-20250210-00001 | 1 | 1 | 2025-02-10 | 17:00 | 18:00 | 350000 | 175000 | CONFIRMED
+2 | SB-20250211-00002 | 2 | 4 | 2025-02-11 | 08:00 | 09:00 | 120000 | 36000 | COMPLETED
+3 | SB-20250212-00003 | 1 | 3 | 2025-02-12 | 17:00 | 18:00 | 350000 | 105000 | PENDING_CONFIRM
+4 | SB-20250213-00004 | 2 | 5 | 2025-02-13 | 06:00 | 07:00 | 100000 | 30000 | CANCELLED
+5 | SB-20250214-00005 | 1 | 2 | 2025-02-14 | 17:00 | 19:00 | 400000 | 120000 | CHECKED_IN
+Key | Column Name | Data Type | Nullable | Description (Mô tả)
+PK | id | BIGINT IDENTITY | NO | Khóa chính, tự tăng
+FK | booking_id | BIGINT | NO | FK → bookings.id – booking liên quan đến giao dịch này
+ | vnpay_txn_ref | VARCHAR(50) | NO | Mã tham chiếu giao dịch gửi sang VNPay (vnp_TxnRef), duy nhất
+ | vnpay_txn_no | VARCHAR(50) | YES | Mã giao dịch VNPay trả về sau khi thanh toán thành công (vnp_TransactionNo)
+ | amount | DECIMAL(12,0) | NO | Số tiền giao dịch (VNĐ)
+ | payment_type | VARCHAR(20) | NO | Loại giao dịch: 'DEPOSIT' (đặt cọc) | 'REFUND' (hoàn tiền)
+ | status | VARCHAR(20) | NO | Trạng thái: 'PENDING' | 'SUCCESS' | 'FAILED' | 'REFUNDED'
+ | payment_method | VARCHAR(50) | YES | Phương thức thanh toán VNPay trả về, ví dụ: VNBANK, INTCARD, VISA
+ | bank_code | VARCHAR(20) | YES | Mã ngân hàng xử lý giao dịch (do VNPay trả về)
+ | paid_at | DATETIME | YES | Thời điểm giao dịch hoàn tất thành công
+ | created_at | DATETIME | NO | Thời điểm tạo yêu cầu thanh toán
+id | booking_id | vnpay_txn_ref | amount | payment_type | status | bank_code | paid_at
+1 | 1 | SB20250210000001 | 175000 | DEPOSIT | SUCCESS | VCB | 2025-02-10 15:30:00
+2 | 2 | SB20250211000002 | 36000 | DEPOSIT | SUCCESS | TCB | 2025-02-11 07:00:00
+3 | 3 | SB20250212000003 | 105000 | DEPOSIT | PENDING | NULL | NULL
+4 | 4 | SB20250213000004 | 30000 | DEPOSIT | SUCCESS | VCB | 2025-02-12 20:00:00
+5 | 4 | SB20250213000005 | 30000 | REFUND | SUCCESS | VCB | 2025-02-13 08:00:00
+Key | Column Name | Data Type | Nullable | Description (Mô tả)
+PK | id | BIGINT IDENTITY | NO | Khóa chính, tự tăng
+FK | booking_id | BIGINT | NO | FK → bookings.id – booking được check-in, UNIQUE (1 booking – 1 check-in)
+FK | checked_by | BIGINT | NO | FK → users.id – chủ sân (OWNER) thực hiện check-in
+ | checked_in_at | DATETIME | NO | Thời điểm khách được xác nhận đã đến sân
+ | note | NVARCHAR(300) | YES | Ghi chú của chủ sân khi check-in (số người thực tế, ghi chú đặc biệt…)
+id | booking_id | checked_by | checked_in_at | note
+1 | 1 | 3 | 2025-02-10 17:02:00 | Khách đến đúng giờ, 10 người
+2 | 2 | 4 | 2025-02-11 08:05:00 | Đến trễ 5 phút
+3 | 5 | 3 | 2025-02-14 17:00:00 | NULL
+Key | Column Name | Data Type | Nullable | Description (Mô tả)
+PK | id | BIGINT IDENTITY | NO | Khóa chính, tự tăng
+FK | booking_id | BIGINT | NO | FK → bookings.id – đánh giá dựa trên lần đặt sân nào, UNIQUE
+FK | customer_id | BIGINT | NO | FK → users.id – khách hàng viết đánh giá
+FK | facility_id | BIGINT | NO | FK → facilities.id – cơ sở được đánh giá
+ | rating | TINYINT | NO | Điểm đánh giá từ 1 đến 5 sao
+ | comment | NVARCHAR(1000) | YES | Nhận xét bằng văn bản của khách hàng
+ | owner_reply | NVARCHAR(500) | YES | Phản hồi của chủ sân đối với đánh giá này
+ | is_visible | BIT | NO | 1 = hiển thị công khai, 0 = bị ẩn (Admin có thể ẩn review vi phạm)
+ | created_at | DATETIME | NO | Thời điểm đăng đánh giá
+ | updated_at | DATETIME | YES | Thời điểm chỉnh sửa đánh giá lần cuối
+id | booking_id | customer_id | facility_id | rating | comment | is_visible | created_at
+1 | 2 | 2 | 3 | 5 | Sân sạch sẽ, ánh sáng tốt, sẽ quay lại! | 1 | 2025-02-11 20:00:00
+2 | 1 | 1 | 1 | 4 | Sân chất lượng nhưng gửi xe hơi chật | 1 | 2025-02-10 21:00:00
+Key | Column Name | Data Type | Nullable | Description (Mô tả)
+PK | id | BIGINT IDENTITY | NO | Khóa chính, tự tăng
+FK | facility_id | BIGINT | NO | FK → facilities.id – cơ sở được duyệt/từ chối
+FK | admin_id | BIGINT | NO | FK → users.id – Admin thực hiện thao tác
+ | action | VARCHAR(20) | NO | Hành động: 'APPROVED' | 'REJECTED' | 'SUSPENDED' | 'REACTIVATED'
+ | reason | NVARCHAR(500) | YES | Lý do từ chối hoặc tạm đình chỉ (bắt buộc khi REJECTED/SUSPENDED)
+ | created_at | DATETIME | NO | Thời điểm Admin thực hiện hành động
+id | facility_id | admin_id | action | reason | created_at
+1 | 1 | 5 | APPROVED | NULL | 2025-01-16 10:00:00
+2 | 2 | 5 | APPROVED | NULL | 2025-01-20 11:00:00
+3 | 3 | 5 | APPROVED | NULL | 2025-01-25 09:00:00
+4 | 4 | 5 | REJECTED | Thiếu giấy phép kinh doanh | 2025-02-01 14:00:00
+Key | Column Name | Data Type | Nullable | Description (Mô tả)
+PK | id | BIGINT IDENTITY | NO | Khóa chính, tự tăng
+FK | user_id | BIGINT | NO | FK → users.id – người nhận thông báo
+ | type | VARCHAR(50) | NO | Loại thông báo: 'BOOKING_CREATED' | 'BOOKING_CONFIRMED' | 'BOOKING_CANCELLED' | 'CHECK_IN' | 'REVIEW_REPLY' | 'FACILITY_APPROVED'
+ | title | NVARCHAR(200) | NO | Tiêu đề thông báo hiển thị trên giao diện
+ | message | NVARCHAR(500) | NO | Nội dung chi tiết của thông báo
+ | ref_id | BIGINT | YES | ID tham chiếu đến đối tượng liên quan (booking_id, facility_id…)
+ | ref_type | VARCHAR(50) | YES | Loại đối tượng tham chiếu: BOOKING | FACILITY | REVIEW
+ | is_read | BIT | NO | 0 = chưa đọc, 1 = đã đọc
+ | created_at | DATETIME | NO | Thời điểm tạo thông báo
+id | user_id | type | title | message | is_read | created_at
+1 | 1 | BOOKING_CONFIRMED | Đặt sân thành công! | Booking SB-20250210-00001 đã được xác nhận. Sân A, 17:00 ngày 10/02/2025. | 1 | 2025-02-09 10:31:00
+2 | 3 | BOOKING_CREATED | Có đặt sân mới! | Khách hàng Nguyễn Văn An vừa đặt Sân A lúc 17:00 ngày 10/02/2025. | 1 | 2025-02-09 10:30:00
+3 | 2 | BOOKING_CANCELLED | Đặt sân đã bị hủy | Booking SB-20250213-00004 đã bị hủy. Tiền hoàn trong 3-5 ngày. | 0 | 2025-02-13 08:01:00
+Quyết Định | Lý Do
+Gộp users (không tách bảng) | Vì project nhỏ, 3 role (CUSTOMER/OWNER/ADMIN) dùng chung bảng users với cột role. Tránh JOIN phức tạp không cần thiết.
+Tách courts khỏi facilities | Một cơ sở có nhiều sân (A, B, C…), mỗi sân có loại môn và giá riêng → tách riêng để linh hoạt.
+time_slots có day_of_week | Hỗ trợ giá khác nhau theo ngày (giá cuối tuần cao hơn ngày thường). NULL = áp dụng tất cả ngày.
+Lưu commission_amount trong bookings | Tính và lưu ngay lúc tạo booking để tránh thay đổi khi commission_rate thay đổi sau này.
+Lưu start/end_time trong bookings | Snapshot giá tại thời điểm đặt, tránh ảnh hưởng khi chủ sân thay đổi cấu hình sau này.
+VNPay: bảng payments riêng | Mỗi booking có 2 loại giao dịch (DEPOSIT + REFUND) → cần bảng riêng, không gộp vào bookings.
+auto_confirm trong facilities | Chủ sân chọn mode: 1 = tự xác nhận, 0 = duyệt thủ công. Linh hoạt theo từng cơ sở.
+cancel_before_hours trong facilities | Chủ sân tự cấu hình số giờ được phép hủy để hoàn 100%. Linh hoạt theo chính sách từng cơ sở.
+avg_rating trong facilities | Lưu cache để tránh tính toán lại mỗi lần query. Cập nhật sau mỗi review mới.
+
+
+================================================================================
+FILE: requirements.docx
+================================================================================
+
+SPORTS FACILITY BOOKING SYSTEM
+Hệ Thống Đặt Sân Thể Thao Trực Tuyến
+1. Giới Thiệu Dự Án
+1.1 Bối Cảnh & Vấn Đề
+Hiện nay việc đặt sân bóng đá, cầu lông… phải gọi điện trực tiếp từng sân, không biết sân nào còn trống, thường xuyên bị trùng lịch và mất thời gian xác nhận.
+Những vấn đề cụ thể:
+Khách hàng không có cái nhìn tổng quan về lịch trống của nhiều sân cùng lúc.
+Dễ xảy ra đặt trùng do quản lý thủ công bằng sổ hoặc điện thoại.
+Không có quy trình thanh toán đặt cọc rõ ràng, dẫn đến khách bùng sân.
+Chủ sân tốn nhiều thời gian tiếp nhận, xác nhận và theo dõi lịch đặt.
+Không có kênh đánh giá minh bạch để khách hàng tham khảo trước khi chọn sân.
+1.2 Giải Pháp Đề Xuất
+Xây dựng nền tảng đặt sân thể thao trực tuyến với các tính năng cốt lõi:
+Khách hàng: tìm sân theo vị trí/loại môn, xem lịch trống theo thời gian thực, đặt sân và thanh toán đặt cọc qua VNPay.
+Chủ sân: quản lý thông tin sân, cấu hình khung giờ & giá, xác nhận/từ chối đặt sân, check-in khách.
+Admin: duyệt cơ sở mới, quản lý chủ sân, quản lý danh mục loại sân, thu hoa hồng tự động.
+1.3 Phạm Vi Dự Án
+Đây là project nhỏ, mục tiêu chính là thực hành kiểm thử phần mềm (Testing). Các tính năng được thiết kế đủ phức tạp để tạo ra test case phong phú nhưng không quá nặng về business logic.
+2. Đối Tượng Sử Dụng (Stakeholders)
+👤 Khách Hàng (Customer)
+Người dùng cuối muốn tìm và đặt sân thể thao.
+Cá nhân hoặc nhóm bạn có nhu cầu đặt sân bóng đá, cầu lông, tennis…
+Độ tuổi: 16–45, thành thạo sử dụng smartphone và thanh toán online.
+Mong muốn: Đặt sân nhanh, không bị trùng lịch, thanh toán tiện lợi.
+🏢 Chủ Sân (Owner)
+Chủ sở hữu hoặc người quản lý cơ sở thể thao.
+Quản lý một hoặc nhiều cơ sở tại nhiều địa điểm.
+Cần công cụ để nhận đặt sân, xác nhận và theo dõi lịch.
+Mong muốn: Giảm sai sót, quản lý hiệu quả, tăng doanh thu.
+🔧 Admin (Quản Trị Viên)
+Nhân viên vận hành nền tảng.
+Duyệt và quản lý các cơ sở thể thao đăng ký trên nền tảng.
+Quản lý danh mục loại sân, tài khoản chủ sân.
+Theo dõi hoa hồng và báo cáo hoạt động.
+3. Yêu Cầu Chức Năng (Functional Requirements)
+Mỗi yêu cầu chức năng được đặt mã FR-XX. Priority: HIGH = bắt buộc có, MEDIUM = quan trọng, LOW = nice-to-have.
+3.1 Khách Hàng (Customer)
+3.2 Chủ Sân (Owner)
+3.3 Admin (Quản Trị Viên)
+4. Yêu Cầu Phi Chức Năng (Non-Functional Requirements)
+5. Quy Tắc Nghiệp Vụ (Business Rules)
+6. Luồng Nghiệp Vụ Chính
+6.1 Luồng Đặt Sân & Thanh Toán (Happy Path)
+Bước 10* (màu cam): Luồng thay thế khi chủ sân chọn chế độ xác nhận thủ công (auto_confirm = 0).
+6.2 Luồng Hủy Sân & Hoàn Tiền
+7. Ràng Buộc Kỹ Thuật & Công Nghệ
+7.1 Công Nghệ Sử Dụng
+7.2 Cấu Trúc Project
+Cấu trúc thư mục tuân theo yêu cầu project, bao gồm: docs/ (tài liệu), backend/ (Spring Boot), frontend/ (React), database/ (SQL scripts), weekly-reports/.
+7.3 VNPay Integration
+Sử dụng VNPay Sandbox để mô phỏng thanh toán. Luồng: Tạo URL thanh toán → Redirect khách → VNPay callback (IPN) → Xác minh chữ ký HMAC-SHA512 → Cập nhật trạng thái.
+vnp_TxnRef: Mã tham chiếu giao dịch duy nhất (= booking_code).
+vnp_Amount: Số tiền đặt cọc × 100 (VNPay tính theo đơn vị đồng × 100).
+vnp_ReturnUrl: URL callback sau khi thanh toán (redirect về frontend).
+vnp_IpnUrl: URL nhận IPN (Instant Payment Notification) từ VNPay.
+Xác minh chữ ký: HMAC-SHA512 với secret key của merchant.
+8. Giả Định & Hạn Chế
+8.1 Giả Định (Assumptions)
+Mỗi booking chỉ đặt 1 khung giờ (1 time slot). Không hỗ trợ đặt nhiều khung giờ liên tiếp trong một lần đặt.
+Khách hàng không thể đổi lịch: chỉ có thể hủy và đặt lại.
+Một sân trong cùng ngày và khung giờ chỉ có thể có 1 booking active (PENDING_CONFIRM, CONFIRMED, CHECKED_IN).
+Chủ sân có thể quản lý nhiều cơ sở khác nhau.
+Tiền tệ sử dụng trong hệ thống là VNĐ (Việt Nam Đồng).
+VNPay Sandbox được dùng để mô phỏng, không xử lý tiền thật.
+Hệ thống chạy trên múi giờ GMT+7 (Việt Nam).
+8.2 Hạn Chế (Constraints)
+Đây là project học tập/kiểm thử phần mềm, không triển khai production.
+Không có SLA (Service Level Agreement) cụ thể về uptime.
+Không xử lý payment thực tế, chỉ dùng VNPay Sandbox.
+Không có cơ chế backup tự động (nằm ngoài phạm vi project).
+Số lượng người dùng đồng thời tối đa ước tính: 100 users (môi trường test).
+9. Bảng Thuật Ngữ (Glossary)
+Tài liệu | Requirements Analysis (Phân Tích Yêu Cầu)
+Phiên bản | v1.0
+Ngày tạo | 2025
+Hệ thống | Sports Facility Booking – Đặt sân thể thao trực tuyến
+Công nghệ | Spring Boot | React.js | Azure SQL | VNPay | JUnit | Postman
+Mục đích | Project kiểm thử phần mềm – tập trung Testing
+✅ Trong Phạm Vi (In Scope) | ❌ Ngoài Phạm Vi (Out of Scope)
+Đăng ký / đăng nhập tài khoản (3 role) | Xác minh email/OTP
+Tìm kiếm sân theo vị trí, loại môn | Ứng dụng mobile (iOS/Android)
+Xem lịch trống và đặt sân online | Thanh toán toàn bộ (chỉ đặt cọc)
+Thanh toán đặt cọc qua VNPay (mô phỏng) | Tích hợp bản đồ Google Maps thực
+Chủ sân cấu hình giờ, giá, % đặt cọc | Hệ thống chat realtime
+Xác nhận/từ chối đặt sân (manual/auto) | Quản lý tài chính nâng cao cho chủ sân
+Check-in khách đến sân | Thống kê & báo cáo phức tạp
+Hủy sân & hoàn tiền (trước X giờ) | Tích hợp mạng xã hội
+Đánh giá cơ sở sau sử dụng | Push notification (chỉ in-app)
+Admin duyệt cơ sở mới | Thanh toán hoa hồng thực tế cho chủ sân
+Admin quản lý CRUD chủ sân & loại sân | 
+Hoa hồng tự động theo % giao dịch | 
+Thông báo trong hệ thống (in-app) | 
+ID | Chức Năng | Mô Tả Chi Tiết | Priority
+FR-01 | Đăng ký tài khoản | Khách hàng nhập họ tên, email, mật khẩu, số điện thoại để tạo tài khoản mới. Hệ thống kiểm tra email không trùng lặp. | HIGH
+FR-02 | Đăng nhập / Đăng xuất | Đăng nhập bằng email + mật khẩu. Hệ thống trả về JWT token. Đăng xuất xóa token phía client. | HIGH
+FR-03 | Xem & chỉnh sửa hồ sơ | Khách hàng xem và cập nhật thông tin cá nhân: tên, số điện thoại, ảnh đại diện. | MEDIUM
+FR-04 | Tìm kiếm cơ sở theo vị trí | Lọc cơ sở theo quận/huyện, thành phố hoặc từ khóa tên sân. | HIGH
+FR-05 | Lọc theo loại môn thể thao | Lọc cơ sở theo loại sân: bóng đá 5 người, cầu lông, tennis… | HIGH
+FR-06 | Xem chi tiết cơ sở | Xem thông tin cơ sở: tên, địa chỉ, ảnh, giờ mở cửa, loại sân, điểm đánh giá trung bình. | HIGH
+FR-07 | Xem lịch trống của sân | Hiển thị lịch theo ngày cho từng sân, các khung giờ đã đặt và còn trống. | HIGH
+FR-08 | Đặt sân | Chọn sân, ngày, khung giờ và tạo booking. Hệ thống kiểm tra không trùng lịch. | HIGH
+FR-09 | Thanh toán đặt cọc qua VNPay | Sau khi tạo booking, khách được redirect sang VNPay để thanh toán đặt cọc. Hệ thống nhận callback và cập nhật trạng thái. | HIGH
+FR-10 | Xem lịch sử đặt sân | Xem danh sách tất cả booking của mình kèm trạng thái: đang chờ, đã xác nhận, hoàn thành, đã hủy. | HIGH
+FR-11 | Hủy đặt sân | Hủy booking trước X giờ (X do chủ sân cấu hình) để được hoàn 100% tiền đặt cọc qua VNPay. | HIGH
+FR-12 | Đánh giá cơ sở | Sau khi booking có trạng thái COMPLETED, khách được đánh giá 1–5 sao kèm nhận xét. Mỗi booking chỉ đánh giá 1 lần. | MEDIUM
+FR-13 | Xem thông báo | Xem danh sách thông báo in-app: xác nhận đặt sân, bị từ chối, nhắc check-in… | MEDIUM
+ID | Chức Năng | Mô Tả Chi Tiết | Priority
+FR-14 | Đăng ký tài khoản chủ sân | Tương tự FR-01 nhưng chọn role OWNER. | HIGH
+FR-15 | Đăng ký cơ sở mới | Chủ sân tạo hồ sơ cơ sở: tên, địa chỉ, mô tả, giờ mở cửa, upload ảnh. Cơ sở vào trạng thái PENDING chờ Admin duyệt. | HIGH
+FR-16 | Quản lý thông tin cơ sở | Cập nhật thông tin cơ sở, thêm/xóa ảnh gallery sau khi đã được duyệt. | HIGH
+FR-17 | Quản lý sân (courts) | Thêm, sửa, tạm đóng từng sân trong cơ sở. Gán loại môn và mô tả cho sân. | HIGH
+FR-18 | Cấu hình khung giờ & giá | Thiết lập các time slot cho từng sân: giờ bắt đầu/kết thúc, giá tiền, % đặt cọc, có thể cấu hình theo ngày trong tuần. | HIGH
+FR-19 | Cấu hình chính sách hủy | Thiết lập số giờ tối thiểu để khách được hoàn tiền 100% khi hủy. | HIGH
+FR-20 | Chọn chế độ xác nhận | Chủ sân bật/tắt auto_confirm: tự động xác nhận sau thanh toán hoặc xác nhận thủ công. | HIGH
+FR-21 | Xác nhận/Từ chối đặt sân | (Khi mode thủ công) Chủ sân xem danh sách booking PENDING_CONFIRM và xác nhận hoặc từ chối kèm lý do. | HIGH
+FR-22 | Check-in khách | Khi khách đến, chủ sân tìm booking theo mã và thực hiện check-in để chuyển sang CHECKED_IN. | HIGH
+FR-23 | Xem lịch đặt sân | Xem lịch đặt sân của cơ sở theo ngày/tuần, biết khung giờ nào đã có người đặt. | HIGH
+FR-24 | Phản hồi đánh giá | Chủ sân có thể viết phản hồi (owner_reply) đối với từng đánh giá của khách. | MEDIUM
+FR-25 | Xem thông báo | Nhận thông báo khi có booking mới, khách hủy, cơ sở được duyệt. | MEDIUM
+ID | Chức Năng | Mô Tả Chi Tiết | Priority
+FR-26 | Đăng nhập Admin | Đăng nhập bằng tài khoản ADMIN, giao diện quản trị riêng biệt. | HIGH
+FR-27 | Duyệt cơ sở mới | Xem danh sách cơ sở đang PENDING, xem chi tiết hồ sơ và APPROVE hoặc REJECT kèm lý do. | HIGH
+FR-28 | Tạm đình chỉ cơ sở | Đình chỉ (SUSPENDED) cơ sở vi phạm. Cơ sở bị đình chỉ không hiển thị với khách hàng. | HIGH
+FR-29 | Quản lý chủ sân (CRUD) | Xem danh sách, tìm kiếm, xem chi tiết chủ sân. Khóa/mở khóa tài khoản chủ sân. | HIGH
+FR-30 | Quản lý loại sân (CRUD) | Thêm, sửa, xóa (ẩn) danh mục loại môn thể thao. Quản lý icon và mô tả. | HIGH
+FR-31 | Cấu hình tỷ lệ hoa hồng | Thiết lập tỷ lệ commission_rate cho từng cơ sở hoặc mặc định toàn hệ thống. | HIGH
+FR-32 | Xem báo cáo hoa hồng | Xem tổng hoa hồng thu được theo khoảng thời gian, theo cơ sở. | MEDIUM
+FR-33 | Ẩn đánh giá vi phạm | Ẩn review có nội dung vi phạm (is_visible = 0). | LOW
+FR-34 | Quản lý khách hàng | Xem danh sách khách hàng, khóa tài khoản vi phạm. | MEDIUM
+ID | Danh Mục | Yêu Cầu | Mức Độ
+NFR-01 | Hiệu năng | API phản hồi trong vòng 2 giây cho các thao tác thông thường (tìm kiếm, xem lịch). | Bắt buộc
+NFR-02 | Bảo mật | Mật khẩu được hash bằng BCrypt. JWT token có thời hạn 24 giờ. API yêu cầu xác thực với token hợp lệ. | Bắt buộc
+NFR-03 | Phân quyền | Mỗi API endpoint phân quyền rõ ràng theo role (CUSTOMER/OWNER/ADMIN). Không được truy cập chéo role. | Bắt buộc
+NFR-04 | Xử lý đồng thời | Không cho phép 2 khách đặt cùng một sân, cùng ngày, cùng khung giờ (xử lý race condition bằng database constraint hoặc lock). | Bắt buộc
+NFR-05 | Tính nhất quán dữ liệu | Giao dịch thanh toán VNPay và cập nhật trạng thái booking phải thực hiện trong cùng một transaction (ACID). | Bắt buộc
+NFR-06 | Khả năng test | Code phải có unit test (JUnit + Mockito) đạt tối thiểu 70% code coverage cho service layer. | Bắt buộc
+NFR-07 | RESTful API | API tuân thủ chuẩn RESTful: đúng HTTP method, status code, JSON response format nhất quán. | Bắt buộc
+NFR-08 | Xử lý lỗi | API trả về error message rõ ràng, có mã lỗi và thông báo (tiếng Việt cho end-user). | Khuyến nghị
+NFR-09 | Logging | Backend ghi log các hành động quan trọng: đăng nhập, đặt sân, thanh toán, lỗi hệ thống. | Khuyến nghị
+NFR-10 | Tài liệu API | API được tài liệu hóa bằng Postman Collection hoặc Swagger UI, đủ để test độc lập. | Khuyến nghị
+NFR-11 | Maintainability | Code tuân theo chuẩn Spring Boot: chia layer Controller – Service – Repository. Không để logic phức tạp trong Controller. | Khuyến nghị
+NFR-12 | Database | Sử dụng Azure SQL Database, script migration SQL được lưu trong thư mục database/migrations/ | Bắt buộc
+Mã | Quy Tắc | Mô Tả Chi Tiết
+BR-01 | Đặt sân không trùng lịch | Một sân không thể có 2 booking CONFIRMED/CHECKED_IN/PENDING_CONFIRM trùng ngày và khung giờ.
+BR-02 | Điều kiện đặt sân | Chỉ cho phép đặt sân của cơ sở có status = APPROVED. Chỉ cho phép đặt sân đang is_active = 1.
+BR-03 | Luồng thanh toán | Booking chỉ được tạo khi khách hoàn tất thanh toán đặt cọc qua VNPay thành công. Booking không được xác nhận nếu chưa có payment SUCCESS.
+BR-04 | Tự động xác nhận | Nếu cơ sở có auto_confirm = 1: booking chuyển từ PENDING_PAYMENT sang CONFIRMED ngay sau khi thanh toán thành công. Nếu auto_confirm = 0: chuyển sang PENDING_CONFIRM, chờ chủ sân xác nhận.
+BR-05 | Hủy & hoàn tiền | Khách được hủy và hoàn 100% tiền đặt cọc nếu thời điểm hủy cách giờ thi đấu ít nhất cancel_before_hours giờ (cấu hình theo cơ sở). Hủy muộn hơn: không hoàn tiền.
+BR-06 | Đánh giá | Chỉ khách hàng có booking status = COMPLETED mới được đánh giá. Mỗi booking chỉ được đánh giá đúng 1 lần (UNIQUE constraint).
+BR-07 | Hoa hồng | Tại thời điểm tạo booking: commission_amount = total_price × (commission_rate / 100). Giá trị được lưu cố định, không thay đổi dù commission_rate thay đổi sau này.
+BR-08 | Duyệt cơ sở | Cơ sở mới đăng ký luôn ở trạng thái PENDING. Chỉ Admin mới được APPROVE, REJECT, SUSPEND.
+BR-09 | Khung giờ theo ngày | Nếu time_slot có day_of_week = NULL thì áp dụng tất cả các ngày. Nếu có giá trị cụ thể thì chỉ áp dụng ngày đó (ưu tiên cao hơn slot NULL).
+BR-10 | Check-in | Chỉ booking có status = CONFIRMED mới được check-in. Sau check-in, status chuyển thành CHECKED_IN. Khi hết giờ, hệ thống tự động chuyển CHECKED_IN → COMPLETED (scheduled job).
+Bước | Tác Nhân | Hành Động
+1 | Khách hàng | Đăng nhập vào hệ thống
+2 | Khách hàng | Tìm kiếm cơ sở theo quận/loại môn
+3 | Khách hàng | Xem chi tiết cơ sở, chọn sân, chọn ngày
+4 | Hệ thống | Hiển thị lịch trống các khung giờ của ngày đó
+5 | Khách hàng | Chọn khung giờ và nhấn "Đặt sân"
+6 | Hệ thống | Kiểm tra không trùng lịch, tính tiền, tạo booking (PENDING_PAYMENT)
+7 | Hệ thống | Redirect khách sang VNPay để thanh toán đặt cọc
+8 | VNPay | Khách thanh toán, VNPay gửi callback về hệ thống
+9 | Hệ thống | Xác minh chữ ký VNPay, cập nhật payment = SUCCESS
+10 | Hệ thống (auto_confirm=1) | Tự động chuyển booking sang CONFIRMED, gửi thông báo cho cả 2 bên
+10* | Hệ thống (auto_confirm=0) | Chuyển booking sang PENDING_CONFIRM, thông báo cho chủ sân
+11 | Chủ sân | Xem booking mới, xác nhận → booking CONFIRMED, thông báo cho khách
+12 | Ngày thi đấu | Khách đến sân, chủ sân tìm booking và check-in → CHECKED_IN
+13 | Sau khi hết giờ | Hệ thống tự chuyển CHECKED_IN → COMPLETED
+14 | Khách hàng | Đánh giá cơ sở (1–5 sao + nhận xét)
+Bước | Tác Nhân | Hành Động
+1 | Khách hàng | Vào mục "Lịch sử đặt sân", chọn booking muốn hủy
+2 | Hệ thống | Kiểm tra booking có status CONFIRMED và thời gian còn ≥ cancel_before_hours giờ
+3a (OK) | Hệ thống | Đủ điều kiện: cập nhật booking → CANCELLED, tạo payment REFUND
+3b (Fail) | Hệ thống | Không đủ điều kiện: trả về thông báo "Đã quá thời hạn hủy, không hoàn tiền"
+4 | VNPay | Xử lý hoàn tiền về tài khoản/thẻ của khách
+5 | Hệ thống | Gửi thông báo hủy cho cả khách và chủ sân
+Tầng | Công Nghệ | Mục Đích
+Backend | Java Spring Boot 3.x | REST API, business logic, security (Spring Security + JWT)
+Database | Azure SQL Database | Lưu trữ dữ liệu chính, ACID transactions
+Frontend | React.js 18.x | Giao diện người dùng (SPA)
+Thanh toán | VNPay Sandbox | Mô phỏng thanh toán đặt cọc và hoàn tiền
+Unit Test | JUnit 5 + Mockito | Kiểm thử đơn vị cho Service Layer
+API Test | Postman + Newman | Kiểm thử tích hợp API
+ORM | Spring Data JPA / Hibernate | Tương tác database
+Build Tool | Maven | Quản lý dependency và build
+Version Control | Git + GitHub | Quản lý mã nguồn, CI/CD
+CI/CD | GitHub Actions (optional) | Tự động build, test khi push code
+Thuật Ngữ | Định Nghĩa
+Booking | Một lần đặt sân, bao gồm thông tin sân, khung giờ, ngày và trạng thái thanh toán.
+Time Slot | Khung giờ được cấu hình bởi chủ sân, có giá và tỷ lệ đặt cọc riêng.
+Facility | Cơ sở thể thao (khu sân) của chủ sân, có thể chứa nhiều sân con (courts).
+Court | Một sân cụ thể trong cơ sở, thuộc một loại môn thể thao nhất định.
+Deposit | Tiền đặt cọc, tính theo % tổng tiền thuê sân, thanh toán qua VNPay.
+Commission | Hoa hồng mà Admin thu từ mỗi giao dịch đặt sân thành công.
+Check-in | Hành động chủ sân xác nhận khách đã đến và bắt đầu sử dụng sân.
+Auto Confirm | Chế độ tự động xác nhận booking sau khi thanh toán, không cần chủ sân duyệt thủ công.
+cancel_before_hours | Số giờ tối thiểu trước khi thi đấu khách được phép hủy để hoàn 100% tiền.
+VNPay IPN | Instant Payment Notification – thông báo kết quả thanh toán VNPay gửi về server.
+JWT | JSON Web Token – cơ chế xác thực không trạng thái cho REST API.
+PENDING_CONFIRM | Trạng thái booking đã thanh toán, đang chờ chủ sân xác nhận thủ công.
+
+
+================================================================================
+FILE: test-plan.docx
+================================================================================
+
+SPORTS FACILITY BOOKING SYSTEM
+Test Strategy & Test Plan
+1. Chiến Lược Kiểm Thử (Test Strategy)
+Chiến lược kiểm thử được xây dựng theo mô hình Test Pyramid: Unit Test là nền tảng, API/Integration Test là tầng giữa, E2E là tầng trên cùng.
+1.1 Mục Tiêu Kiểm Thử
+Đảm bảo tất cả chức năng nghiệp vụ cốt lõi (đặt sân, thanh toán, xác nhận, check-in) hoạt động đúng theo đặc tả.
+Phát hiện và ngăn chặn các lỗi nghiêm trọng: race condition khi đặt sân, sai tính toán tiền đặt cọc/hoa hồng.
+Kiểm tra phân quyền chặt chẽ: không cho phép truy cập chéo giữa các role.
+Xác minh tích hợp VNPay: thanh toán thành công, IPN callback, xác minh chữ ký HMAC-SHA512.
+Đạt ≥ 70% code coverage cho Service Layer (đo bằng JaCoCo).
+Đảm bảo API trả về đúng HTTP status code và format response theo quy ước.
+1.2 Phạm Vi Kiểm Thử
+1.3 Cấp Độ Kiểm Thử (Test Levels)
+  Unit Test  —  JUnit 5 + Mockito  (Developer)
+Kiểm thử từng method trong Service Layer độc lập. Mock tất cả dependency (Repository, external service).
+Nội dung test:
+BookingService: kiểm tra logic tính commission_amount, deposit_amount
+BookingService: kiểm tra validate trùng lịch
+PaymentService: kiểm tra xử lý IPN callback, xác minh HMAC
+FacilityService: kiểm tra filter tìm kiếm
+CancellationService: kiểm tra điều kiện hoàn tiền theo cancel_before_hours
+Coverage mục tiêu: ≥ 70% line coverage trên toàn Service Layer (đo bằng JaCoCo Maven plugin)
+  API Test (Integration)  —  Postman + Newman  (Developer / Tester)
+Kiểm thử end-to-end từ HTTP request đến response, chạy qua môi trường development thực với Azure SQL.
+Nội dung test:
+Toàn bộ 38 API endpoints với happy path và error cases
+Luồng đặt sân đầy đủ: Register → Login → Search → Book → IPN → Confirm → CheckIn → Review
+Luồng hủy sân: Cancel trước/sau thời hạn
+Luồng Admin: Duyệt cơ sở, khóa tài khoản
+Coverage mục tiêu: 100% API endpoints được test ít nhất 1 happy path + 1 error case
+  Security Test  —  Postman + Manual  (Developer)
+Kiểm tra các lỗ hổng bảo mật cơ bản: xác thực, phân quyền, data isolation.
+Nội dung test:
+Gọi API bảo vệ không có token → 401
+Dùng token OWNER để thực hiện hành động ADMIN → 403
+Khách hàng truy cập/sửa booking của người khác → 403
+Response không chứa password_hash hoặc thông tin nhạy cảm
+Giả mạo chữ ký VNPay IPN → bị từ chối
+Coverage mục tiêu: Tất cả TC có type=Security đều pass
+1.4 Phân Bổ Test (Test Pyramid)
+1.5 Điều Kiện Vào/Ra Test
+2. Môi Trường Kiểm Thử (Test Environment)
+2.1 Test Data Seed
+Dữ liệu seed gồm đủ các scenario: cơ sở đã APPROVED/PENDING, booking ở mọi trạng thái, accounts cho 3 roles. Lưu tại database/migrations/seed_test_data.sql
+3. Kế Hoạch Kiểm Thử (Test Schedule)
+Project kéo dài 8 tuần. Testing được thực hiện song song với phát triển từ tuần 3, tăng cường từ tuần 6.
+4. Danh Sách Test Cases (TC-001 → TC-048)
+Tổng cộng 48 test cases, phân loại theo module. Cột Type: Unit = JUnit/Mockito | API = Postman | Integration = Luồng đầy đủ | Security = Phân quyền/Bảo mật
+4.1 Thống Kê Theo Module
+4.2 Chi Tiết Test Cases
+5. Hướng Dẫn Viết Unit Test (JUnit 5 + Mockito)
+Convention đặt tên test: methodName_stateUnderTest_expectedBehavior — ví dụ: createBooking_whenSlotAlreadyBooked_shouldThrowConflictException
+5.1 Cấu Trúc Test Class (AAA Pattern)
+5.2 Các Service Cần Test Ưu Tiên
+6. Hướng Dẫn Test API (Postman)
+6.1 Environment Variables
+6.2 Test Script Mẫu (Postman Pre/Post)
+6.3 Thứ Tự Chạy Test Trong Collection
+Folder 1 – Setup: GET sport types, Register accounts, Login (lưu tokens).
+Folder 2 – Facility: Create facility (OWNER), Approve (ADMIN), Create courts, Create time slots.
+Folder 3 – Booking Flow: Check availability, Create booking, Simulate VNPay IPN.
+Folder 4 – Confirm & CheckIn: Confirm booking (manual mode), Check-in.
+Folder 5 – Cancel & Refund: Hủy booking trước hạn, kiểm tra refund.
+Folder 6 – Review: Tạo đánh giá sau booking COMPLETED.
+Folder 7 – Admin: Duyệt cơ sở, quản lý chủ sân, báo cáo hoa hồng.
+Folder 8 – Security: Các test case phân quyền và bảo mật.
+7. Mẫu Báo Cáo Lỗi (Bug Report Template)
+Mỗi lỗi phát hiện cần được ghi lại theo mẫu sau và lưu vào file docs/test-report.md hoặc GitHub Issues.
+8. Rủi Ro & Phương Án Giảm Thiểu
+Tài liệu | Test Strategy & Test Plan v1.0
+Số Test Case | 48 Test Cases (TC-001 → TC-048)
+Phạm vi test | API Testing · Unit Testing · Integration Testing · Security Testing
+Công cụ | JUnit 5 · Mockito · Postman · Newman · JaCoCo
+Mục tiêu coverage | ≥ 70% Service Layer (JaCoCo)
+Môi trường | Development (localhost) + Azure SQL Sandbox + VNPay Sandbox
+Loại Test | ✅ Trong Phạm Vi | ❌ Ngoài Phạm Vi
+Unit Test | Service layer logic, business rules, tính toán tiền | Repository layer, Controller (test qua API)
+API Test (Postman) | Tất cả 38 endpoints, happy path + error cases | Performance test, load test
+Integration Test | VNPay IPN flow, DB transaction ACID | Third-party service thực
+Security Test | JWT auth, phân quyền role, data isolation | Penetration testing nâng cao
+Regression Test | Các TC-001→TC-048 sau mỗi sprint | Full E2E automation
+Tầng Test | Tỷ Lệ | Số Lượng Ước Tính | Ghi Chú
+Unit Test | ~60% | 48 test methods (JUnit) | Nhanh, chạy mỗi build, không cần DB
+API / Integration Test | ~35% | 38 endpoints × avg 2 cases | Cần server chạy, Azure SQL, VNPay Sandbox
+Security Test | ~5% | 12 security test cases | Chạy trước mỗi release
+✅ Entry Criteria (Điều Kiện Bắt Đầu) | 🏁 Exit Criteria (Điều Kiện Kết Thúc)
+• Code đã được review và merge vào nhánh develop
+• Database migration scripts chạy thành công
+• Server backend khởi động không lỗi
+• Test data đã được seed vào môi trường test
+• Postman Collection đã import đầy đủ environment variables | • ≥ 95% test cases PASS (46/48)
+• 0 lỗi mức Critical còn mở
+• JaCoCo coverage ≥ 70% Service Layer
+• Tất cả Security TC đều PASS
+• Test report đã được tạo và review
+Thành Phần | Cấu Hình | Ghi Chú
+Backend | Java 17 + Spring Boot 3.x, chạy localhost:8080 | Maven build, Dockerfile optional
+Database | Azure SQL Database (Sandbox tier) | Schema khởi tạo từ database/migrations/
+Frontend | React 18, chạy localhost:3000 | Chỉ cần cho E2E manual test
+VNPay | VNPay Sandbox – không xử lý tiền thật | Dùng tài khoản test VNPay Sandbox
+Test Tool (API) | Postman Desktop + Newman CLI | Collection export sang api-docs/postman/
+Test Tool (Unit) | JUnit 5 + Mockito + JaCoCo | mvn test + mvn jacoco:report
+CI/CD (optional) | GitHub Actions – chạy mvn test khi push | ci.yml trong .github/workflows/
+Test Data | SQL seed scripts trong database/migrations/ | Gồm users, facilities, courts, bookings mẫu
+Bảng | Số Lượng | Mô Tả
+users | 5 tài khoản | 1 ADMIN, 2 OWNER, 2 CUSTOMER – tất cả is_active=1
+sport_types | 7 loại | Bóng đá 5/7 người, Cầu lông, Bóng rổ, Tennis, Bóng chuyền, Pickleball
+facilities | 4 cơ sở | 3 APPROVED, 1 PENDING – của 2 OWNER khác nhau
+courts | 5 sân | Phân bổ trong các cơ sở APPROVED
+time_slots | 6 khung giờ | Bao gồm giờ thường và giờ vàng, có day_of_week
+bookings | 5 booking | Đủ các status: CONFIRMED, COMPLETED, CANCELLED, CHECKED_IN, PENDING_CONFIRM
+payments | 5 records | Bao gồm DEPOSIT SUCCESS và 1 REFUND SUCCESS
+reviews | 2 reviews | Cho 2 booking COMPLETED
+Tuần | Giai Đoạn | Công Việc Chính | Deliverable
+Tuần 1–2 | Chuẩn bị | • Hoàn thiện tài liệu (Requirements, UC, DB, API)
+• Setup môi trường: Spring Boot, Azure SQL, VNPay Sandbox
+• Viết SQL seed script | Tài liệu hoàn chỉnh, server khởi động
+Tuần 3 | Dev + Unit Test bắt đầu | • Code Auth, User API
+• Viết Unit Test: AuthService, UserService
+• Postman: test API-01 → API-04 | TC-001 → TC-007 PASS
+Tuần 4 | Dev + Unit Test | • Code Facility, Court, TimeSlot API
+• Unit Test: FacilityService, CourtService
+• Postman: API-05 → API-19 | TC-008 → TC-012, TC-039→TC-041 PASS
+Tuần 5 | Dev + Integration Test | • Code Booking, VNPay Integration
+• Unit Test: BookingService, PaymentService
+• Integration Test: Luồng đặt sân + IPN | TC-013 → TC-022, TC-044→TC-045 PASS
+Tuần 6 | Dev + Test tiếp | • Code Cancel, CheckIn, Review, Admin API
+• Unit Test: CancellationService, ReviewService
+• Postman: API-20 → API-38 | TC-023 → TC-043 PASS
+Tuần 7 | Testing tập trung | • Chạy toàn bộ Postman Collection (Newman)
+• Security Test: TC phân quyền
+• Bug fix từ tuần 3–6
+• Đo JaCoCo coverage | Coverage ≥ 70%, 0 Critical bug
+Tuần 8 | Hoàn thiện | • Regression test toàn bộ TC-001→TC-048
+• Viết Test Report, Test Summary
+• Chuẩn bị demo, weekly report cuối | ≥ 46/48 TC PASS, tài liệu hoàn chỉnh
+Module | Tổng TC | HIGH | MEDIUM | LOW
+Authentication | 7 | 6 | 1 | 0
+Facility Search | 5 | 4 | 1 | 0
+Booking | 10 | 10 | 0 | 0
+Cancel & Refund | 4 | 3 | 1 | 0
+Check-In | 3 | 2 | 1 | 0
+Review | 4 | 3 | 1 | 0
+Admin | 5 | 4 | 1 | 0
+Time Slot | 3 | 3 | 0 | 0
+Notification | 2 | 0 | 1 | 1
+Boundary | 5 | 4 | 1 | 0
+TỔNG | 48 | 39 | 8 | 1
+TC ID | Module | Tên Test Case | Điều Kiện Trước | Kết Quả Mong Đợi | Prior.
+TC-001 | Authentication | Đăng ký tài khoản thành công (CUSTOMER) | Hệ thống hoạt động bình thường | HTTP 201 — response chứa token, userId, role=CUSTOMER | HIGH
+TC-002 | Authentication | Đăng ký thất bại – email đã tồn tại | Email "test@example.com" đã có trong DB | HTTP 409 — message "Email này đã được sử dụng" | HIGH
+TC-003 | Authentication | Đăng ký thất bại – mật khẩu quá ngắn | – | HTTP 400 — thông báo lỗi validation trường password | MEDIUM
+TC-004 | Authentication | Đăng nhập thành công | Tài khoản is_active=1 đã tồn tại | HTTP 200 — response chứa token JWT hợp lệ, role chính xác | HIGH
+TC-005 | Authentication | Đăng nhập thất bại – sai mật khẩu | – | HTTP 401 — message "Email hoặc mật khẩu không đúng" | HIGH
+TC-006 | Authentication | Đăng nhập thất bại – tài khoản bị khóa | Tài khoản có is_active=0 | HTTP 403 — message "Tài khoản đã bị khóa" | HIGH
+TC-007 | Authentication | Gọi API bảo vệ không có token | – | HTTP 401 — message xác thực thất bại | HIGH
+TC-008 | Facility Search | Tìm kiếm cơ sở theo quận – có kết quả | Có ≥ 1 cơ sở APPROVED tại "Quận 11", "TP.HCM" | HTTP 200 — content không rỗng, tất cả cơ sở trả về có status=APPROVED | HIGH
+TC-009 | Facility Search | Tìm kiếm theo loại môn – cầu lông | Có cơ sở APPROVED có sân loại cầu lông | HTTP 200 — các cơ sở trả về đều có sân loại cầu lông | HIGH
+TC-010 | Facility Search | Tìm kiếm không có kết quả | Không có cơ sở tại "Quận 99" | HTTP 200 — content là mảng rỗng [], totalElements=0 | MEDIUM
+TC-011 | Facility Search | Cơ sở PENDING không hiển thị trong tìm kiếm | Có cơ sở status=PENDING | HTTP 200 — cơ sở PENDING không xuất hiện trong kết quả | HIGH
+TC-012 | Facility Search | Xem lịch trống của sân theo ngày | Sân ID=1 có time slot, ngày 2025-06-10 có 1 booking CONFIRMED | HTTP 200 — slot đã booking có status=BOOKED, slot còn lại=AVAILABLE | HIGH
+TC-013 | Booking | Tạo booking thành công – nhận vnpayUrl | Khách CUSTOMER đã đăng nhập, slot chưa bị đặt | HTTP 201 — trả về bookingId, bookingCode, vnpayUrl không rỗng, status=PENDING_PAYMENT | HIGH
+TC-014 | Booking | Tạo booking thất bại – slot đã bị đặt (race condition) | Slot đã có booking CONFIRMED cùng ngày/giờ | HTTP 409 — message "Khung giờ đã được đặt bởi người khác" | HIGH
+TC-015 | Booking | Tạo booking thất bại – ngày trong quá khứ | – | HTTP 400 — message "Không thể đặt sân trong quá khứ" | HIGH
+TC-016 | Booking | Tạo booking thất bại – không có quyền (OWNER gọi) | Đăng nhập với role=OWNER | HTTP 403 — chỉ CUSTOMER mới được đặt sân | HIGH
+TC-017 | Booking | VNPay IPN – thanh toán thành công, auto_confirm=1 | Booking PENDING_PAYMENT, cơ sở auto_confirm=1 | HTTP 200 RspCode:00 — booking chuyển CONFIRMED, payment=SUCCESS, notification gửi cho cả 2 bên | HIGH
+TC-018 | Booking | VNPay IPN – thanh toán thành công, auto_confirm=0 | Booking PENDING_PAYMENT, cơ sở auto_confirm=0 | Booking chuyển PENDING_CONFIRM — chủ sân nhận thông báo cần xác nhận | HIGH
+TC-019 | Booking | VNPay IPN – chữ ký không hợp lệ | – | HTTP 200 RspCode:97 — booking KHÔNG được cập nhật | HIGH
+TC-020 | Booking | Chủ sân xác nhận booking (manual mode) | Booking status=PENDING_CONFIRM thuộc cơ sở của OWNER đang đăng nhập | HTTP 200 — booking status=CONFIRMED, khách nhận notification | HIGH
+TC-021 | Booking | Chủ sân từ chối booking – hoàn tiền tự động | Booking status=PENDING_CONFIRM | HTTP 200 — booking=REJECTED, refundInitiated=true, VNPay Refund được gọi | HIGH
+TC-022 | Booking | Chủ sân không thể xác nhận booking của cơ sở khác | Booking thuộc cơ sở do OWNER khác quản lý | HTTP 403 — không có quyền xác nhận booking này | HIGH
+TC-023 | Cancel & Refund | Hủy sân trước thời hạn – hoàn 100% | Booking CONFIRMED, giờ thi đấu còn > cancel_before_hours (ví dụ: 24h), có payment SUCCESS | HTTP 200 — status=CANCELLED, refundAmount = depositAmount, refundStatus=INITIATED | HIGH
+TC-024 | Cancel & Refund | Hủy sân sau thời hạn – không hoàn tiền | Booking CONFIRMED, giờ thi đấu còn < cancel_before_hours | HTTP 200 — status=CANCELLED, refundAmount=0, message "Quá thời hạn hoàn tiền" | HIGH
+TC-025 | Cancel & Refund | Khách hủy booking của người khác | Booking thuộc về khách hàng khác | HTTP 403 — không có quyền hủy booking này | HIGH
+TC-026 | Cancel & Refund | Hủy booking đã CANCELLED – thất bại | Booking đã có status=CANCELLED | HTTP 400 — "Booking đã được hủy trước đó" | MEDIUM
+TC-027 | Check-In | Check-in thành công | Booking status=CONFIRMED thuộc cơ sở của OWNER | HTTP 201 — checkinId tạo mới, booking=CHECKED_IN, notification gửi khách | HIGH
+TC-028 | Check-In | Check-in thất bại – booking chưa CONFIRMED | Booking status=PENDING_CONFIRM | HTTP 400 — "Booking chưa được xác nhận, không thể check-in" | HIGH
+TC-029 | Check-In | Check-in trùng lặp – đã check-in rồi | Booking đã có record trong check_ins | HTTP 409 — "Booking này đã được check-in" | MEDIUM
+TC-030 | Review | Đánh giá thành công sau booking COMPLETED | Booking status=COMPLETED, chưa có review | HTTP 201 — review tạo thành công, avg_rating cơ sở được cập nhật | HIGH
+TC-031 | Review | Đánh giá thất bại – booking chưa COMPLETED | Booking status=CONFIRMED | HTTP 403 — "Chỉ được đánh giá sau khi hoàn thành buổi chơi" | HIGH
+TC-032 | Review | Đánh giá trùng lặp – đã review booking này | Booking đã có review trong bảng reviews | HTTP 409 — "Bạn đã đánh giá booking này rồi" | HIGH
+TC-033 | Review | Rating ngoài khoảng 1–5 | – | HTTP 400 — validation error trường rating | MEDIUM
+TC-034 | Admin | Admin duyệt cơ sở PENDING thành APPROVED | Facility status=PENDING, đăng nhập Admin | HTTP 200 — facility.status=APPROVED, log tạo trong facility_approval_logs, chủ sân nhận notification | HIGH
+TC-035 | Admin | Admin từ chối cơ sở thiếu lý do | Facility status=PENDING | HTTP 400 — "Lý do từ chối là bắt buộc" | HIGH
+TC-036 | Admin | Non-admin không thể duyệt cơ sở | Đăng nhập với role=OWNER | HTTP 403 — không có quyền Admin | HIGH
+TC-037 | Admin | Admin lấy báo cáo hoa hồng | Có booking CONFIRMED trong khoảng ngày | HTTP 200 — totalCommission > 0, details chứa dữ liệu đúng từng cơ sở | MEDIUM
+TC-038 | Admin | Admin khóa tài khoản OWNER | Tài khoản OWNER is_active=1 | HTTP 200 — is_active=0, OWNER không thể đăng nhập nữa | HIGH
+TC-039 | Time Slot | Tạo time slot thành công | Sân thuộc cơ sở APPROVED, đăng nhập OWNER | HTTP 201 — slot tạo thành công, isActive=true | HIGH
+TC-040 | Time Slot | Tạo time slot trùng với slot đã có | Sân đã có slot 17:00–19:00 all days | HTTP 400 — "Khung giờ bị trùng với cấu hình đã có" | HIGH
+TC-041 | Time Slot | OWNER chỉ cấu hình sân của cơ sở mình | Sân thuộc cơ sở do OWNER khác quản lý | HTTP 403 — không có quyền cấu hình sân này | HIGH
+TC-042 | Notification | Khách nhận notification khi booking CONFIRMED | Booking vừa chuyển sang CONFIRMED | HTTP 200 — có notification type=BOOKING_CONFIRMED, isRead=false | MEDIUM
+TC-043 | Notification | Đánh dấu notification đã đọc | Có notification isRead=false | HTTP 200 — isRead=true | LOW
+TC-044 | Boundary | Commission tính đúng khi tạo booking | Cơ sở có commission_rate=5%, total_price=350000 | booking.commission_amount = 17500 (5% × 350000) | HIGH
+TC-045 | Boundary | Deposit amount tính đúng theo deposit_rate | Time slot deposit_rate=30%, price=200000 | booking.deposit_amount = 60000 (30% × 200000) | HIGH
+TC-046 | Boundary | Pagination – trang 2 trả đúng dữ liệu | Có 25 cơ sở APPROVED | HTTP 200 — content có 10 phần tử, totalPages=3, currentPage=1 | MEDIUM
+TC-047 | Boundary | API không trả thông tin nhạy cảm | – | Response KHÔNG chứa password_hash | HIGH
+TC-048 | Boundary | Token hết hạn bị từ chối | JWT token đã hết hạn (> 24h) | HTTP 401 — "Token đã hết hạn" | HIGH
+@ExtendWith(MockitoExtension.class)
+class BookingServiceTest {
+
+    @Mock  private BookingRepository bookingRepo;
+    @Mock  private PaymentRepository paymentRepo;
+    @Mock  private NotificationService notificationService;
+    @InjectMocks private BookingService bookingService;
+
+    @Test
+    void createBooking_whenSlotAvailable_shouldReturnPendingBooking() {
+        // ARRANGE
+        BookingRequest req = new BookingRequest(courtId, slotId, date, note);
+        when(bookingRepo.existsConflict(any(), any(), any())).thenReturn(false);
+        when(bookingRepo.save(any())).thenAnswer(inv -> inv.getArgument(0));
+
+        // ACT
+        BookingResponse result = bookingService.createBooking(req, customerId);
+
+        // ASSERT
+        assertEquals(BookingStatus.PENDING_PAYMENT, result.getStatus());
+        assertNotNull(result.getBookingCode());
+        verify(bookingRepo, times(1)).save(any());
+    }
+}
+Service Class | Method | Test Focus
+BookingService | createBooking() | Race condition check, tính commission, tính deposit
+BookingService | cancelBooking() | Điều kiện hoàn tiền, thay đổi trạng thái
+BookingService | confirmBooking() | Kiểm tra ownership, trạng thái hợp lệ
+PaymentService | processIpnCallback() | Xác minh HMAC-SHA512, idempotent check
+PaymentService | calculateDeposit() | Tính đúng theo deposit_rate
+FacilityService | getAvailability() | Xác định slot AVAILABLE vs BOOKED
+ReviewService | createReview() | Kiểm tra booking COMPLETED, unique constraint
+FacilityService | approveFacility() | Chỉ Admin, ghi log approval
+Variable | Giá Trị Mẫu | Mô Tả
+BASE_URL | http://localhost:8080 | URL gốc của backend API
+CUSTOMER_TOKEN | (lấy từ API-02) | JWT token của khách hàng test
+OWNER_TOKEN | (lấy từ API-02) | JWT token của chủ sân test
+ADMIN_TOKEN | (lấy từ API-02) | JWT token của Admin
+FACILITY_ID | 1 | ID cơ sở đã APPROVED để test
+COURT_ID | 1 | ID sân trong cơ sở test
+BOOKING_ID | (dynamic) | Lấy từ response tạo booking
+BOOKING_CODE | SB-TEST-00001 | Mã đặt sân để test check-in
+VNPAY_SECRET | (sandbox key) | Secret key VNPay Sandbox
+// Pre-request Script: Set Authorization header tự động
+pm.request.headers.add({
+    key: "Authorization",
+    value: "Bearer " + pm.environment.get("CUSTOMER_TOKEN")
+});
+
+// Tests Script: Kiểm tra response của POST /api/bookings
+pm.test("Status 201 Created", () => {
+    pm.response.to.have.status(201);
+});
+pm.test("Has vnpayUrl", () => {
+    const body = pm.response.json();
+    pm.expect(body.data.vnpayUrl).to.be.a("string").and.not.empty;
+    pm.environment.set("BOOKING_ID", body.data.bookingId);
+});
+pm.test("Status is PENDING_PAYMENT", () => {
+    pm.expect(pm.response.json().data.status).to.equal("PENDING_PAYMENT");
+});
+Trường | Nội Dung | Hướng Dẫn
+Bug ID | BUG-XXX | Mã lỗi tự tăng
+Tiêu đề | [Module] Mô tả ngắn gọn vấn đề | Ví dụ: [Booking] Booking trùng giờ vẫn được tạo thành công
+Severity | Critical / Major / Minor / Trivial | Critical = không thể test tiếp, Major = chức năng chính sai
+Priority | HIGH / MEDIUM / LOW | Mức độ ưu tiên fix
+Test Case liên quan | TC-XXX | ID test case phát hiện bug
+Môi trường | Backend v1.0, Azure SQL, Postman v11 | Phiên bản cụ thể
+Bước tái hiện | 1. ... 2. ... 3. ... | Các bước để reproduce bug
+Kết quả thực tế | Mô tả những gì thực sự xảy ra | Ví dụ: HTTP 201 trả về dù slot đã bị đặt
+Kết quả mong đợi | Mô tả hành vi đúng | Ví dụ: HTTP 409 với message lỗi rõ ràng
+Screenshot / Log | Đính kèm nếu có | Postman screenshot, Spring Boot log
+Trạng thái | Open / In Progress / Fixed / Closed | 
+Ghi chú | Thông tin thêm nếu cần | 
+ID | Rủi Ro | Mức Độ | Tác Động | Phương Án Giảm Thiểu
+RISK-01 | VNPay Sandbox không ổn định | MEDIUM | Test IPN bị block hoặc delay | Mock VNPay callback trong Unit Test; dùng script mô phỏng IPN trong Postman
+RISK-02 | Race condition khó test | HIGH | Khó reproduce đặt sân trùng giờ đồng thời | Viết Unit Test mock scenario trùng lịch; test DB constraint trực tiếp bằng SQL
+RISK-03 | Azure SQL free tier bị throttle | MEDIUM | Query chậm khi chạy nhiều test đồng thời | Dùng H2 in-memory cho Unit Test; chỉ dùng Azure SQL cho Integration Test
+RISK-04 | Token hết hạn giữa test run | LOW | Collection test bị fail 401 giữa chừng | Thêm script tự động refresh token ở đầu mỗi folder trong Postman Collection
+RISK-05 | Test data bị lẫn lộn | MEDIUM | Kết quả test không nhất quán giữa các lần chạy | Reset database và re-seed trước mỗi test run; dùng @Transactional + @Rollback trong JUnit
+
+
+================================================================================
+FILE: use-case-specification.docx
+================================================================================
+
+SPORTS FACILITY BOOKING SYSTEM
+Use Case Specification – Đặc Tả Use Case
+1. Tổng Quan Use Cases
+Tài liệu này mô tả chi tiết 14 use case của hệ thống Sports Facility Booking. Mỗi UC gồm: điều kiện trước/sau, luồng chính, luồng thay thế, luồng ngoại lệ và business rules liên quan.
+Ký Hiệu Màu Sắc
+2. Đặc Tả Chi Tiết Từng Use Case
+2.1  UC-01 – Đăng Ký Tài Khoản
+UC-01  –  Đăng Ký Tài Khoản
+2.2  UC-02 – Đăng Nhập Hệ Thống
+UC-02  –  Đăng Nhập Hệ Thống
+2.3  UC-03 – Tìm Kiếm Cơ Sở Thể Thao
+UC-03  –  Tìm Kiếm Cơ Sở Thể Thao
+2.4  UC-04 – Xem Chi Tiết Cơ Sở & Lịch Trống
+UC-04  –  Xem Chi Tiết Cơ Sở & Lịch Trống
+2.5  UC-05 – Đặt Sân & Thanh Toán Đặt Cọc
+UC-05  –  Đặt Sân & Thanh Toán Đặt Cọc
+2.6  UC-06 – Hủy Đặt Sân & Hoàn Tiền
+UC-06  –  Hủy Đặt Sân & Hoàn Tiền
+2.7  UC-07 – Đánh Giá Cơ Sở Sau Sử Dụng
+UC-07  –  Đánh Giá Cơ Sở Sau Sử Dụng
+2.8  UC-08 – Đăng Ký Cơ Sở Thể Thao (Chủ Sân)
+UC-08  –  Đăng Ký Cơ Sở Thể Thao (Chủ Sân)
+2.9  UC-09 – Cấu Hình Khung Giờ & Giá (Chủ Sân)
+UC-09  –  Cấu Hình Khung Giờ & Giá (Chủ Sân)
+2.10  UC-10 – Xác Nhận / Từ Chối Đặt Sân (Chủ Sân – Manual Mode)
+UC-10  –  Xác Nhận / Từ Chối Đặt Sân (Chủ Sân – Manual Mode)
+2.11  UC-11 – Check-In Khách Đến Sân
+UC-11  –  Check-In Khách Đến Sân
+2.12  UC-12 – Duyệt Cơ Sở Mới (Admin)
+UC-12  –  Duyệt Cơ Sở Mới (Admin)
+2.13  UC-13 – Quản Lý Chủ Sân (Admin – CRUD)
+UC-13  –  Quản Lý Chủ Sân (Admin – CRUD)
+2.14  UC-14 – Quản Lý Danh Mục Loại Sân (Admin – CRUD)
+UC-14  –  Quản Lý Danh Mục Loại Sân (Admin – CRUD)
+3. Ma Trận Quan Hệ Use Cases
+Bảng dưới thể hiện mối quan hệ giữa các use case: <<include>> (bắt buộc sử dụng) và <<extend>> (mở rộng tùy điều kiện).
+Tài liệu | Use Case Specification v1.0
+Liên kết | Dựa trên Requirements Analysis v1.0
+Số Use Case | 14 Use Cases (UC-01 → UC-14)
+Actors | Khách Hàng | Chủ Sân | Admin | VNPay
+Công nghệ | Spring Boot + React.js + Azure SQL + VNPay
+UC ID | Tên Use Case | Actors | FR Liên Quan
+UC-01 | Đăng Ký Tài Khoản | Khách Hàng / Chủ Sân | FR-01
+UC-02 | Đăng Nhập Hệ Thống | Tất cả | FR-02
+UC-03 | Tìm Kiếm Cơ Sở Thể Thao | Khách Hàng | FR-04, FR-05
+UC-04 | Xem Chi Tiết Cơ Sở & Lịch Trống | Khách Hàng | FR-06, FR-07
+UC-05 | Đặt Sân & Thanh Toán Đặt Cọc | Khách Hàng, VNPay | FR-08, FR-09
+UC-06 | Hủy Đặt Sân & Hoàn Tiền | Khách Hàng, VNPay | FR-11
+UC-07 | Đánh Giá Cơ Sở Sau Sử Dụng | Khách Hàng | FR-12
+UC-08 | Đăng Ký Cơ Sở Mới (Chủ Sân) | Chủ Sân | FR-15
+UC-09 | Cấu Hình Khung Giờ & Giá | Chủ Sân | FR-18, FR-19, FR-20
+UC-10 | Xác Nhận / Từ Chối Đặt Sân | Chủ Sân | FR-21
+UC-11 | Check-In Khách Đến Sân | Chủ Sân | FR-22
+UC-12 | Duyệt Cơ Sở Mới (Admin) | Admin | FR-27, FR-28
+UC-13 | Quản Lý Chủ Sân (Admin) | Admin | FR-29, FR-34
+UC-14 | Quản Lý Danh Mục Loại Sân | Admin | FR-30
+Màu | Ý Nghĩa | Mô Tả
+████ | Luồng Chính (Main Flow) | Kịch bản thành công, happy path
+████ | Luồng Thay Thế (Alt Flow) | Kịch bản thay thế hợp lệ
+████ | Luồng Ngoại Lệ (Exception) | Lỗi, điều kiện không thỏa mãn
+████ | Điều Kiện Trước/Sau | Preconditions & Postconditions
+████ | Điều Kiện Sau | Postconditions
+████ | Ghi Chú & Business Rules | Quy tắc nghiệp vụ liên quan
+Use Case ID | UC-01 | Actors | Khách Hàng / Chủ Sân
+Tên Use Case | Đăng Ký Tài Khoản | Đăng Ký Tài Khoản | Đăng Ký Tài Khoản |  | 
+Mô Tả Ngắn | Người dùng mới tạo tài khoản trên hệ thống bằng email và mật khẩu. | Người dùng mới tạo tài khoản trên hệ thống bằng email và mật khẩu. | Người dùng mới tạo tài khoản trên hệ thống bằng email và mật khẩu.
+Điều Kiện Trước | Người dùng chưa có tài khoản hoặc chưa đăng nhập.
+Hệ thống đang hoạt động bình thường.
+Luồng Chính
+(Main Flow) | Người dùng truy cập trang đăng ký.
+Hệ thống hiển thị form: Họ tên, Email, Mật khẩu, Số điện thoại, Vai trò (CUSTOMER / OWNER).
+Người dùng điền đầy đủ thông tin và nhấn "Đăng ký".
+Hệ thống kiểm tra định dạng email hợp lệ.
+Hệ thống kiểm tra email chưa tồn tại trong database.
+Hệ thống hash mật khẩu bằng BCrypt và lưu tài khoản với is_active = 1.
+Hệ thống trả về thông báo "Đăng ký thành công" và tự động đăng nhập, trả JWT token.
+Luồng Thay Thế
+A1 | Email đã tồn tại
+Tại bước 5, hệ thống phát hiện email đã được đăng ký.
+Hệ thống trả về lỗi 409: "Email này đã được sử dụng. Vui lòng đăng nhập hoặc dùng email khác."
+Use case kết thúc.
+Luồng Ngoại Lệ
+E1 | Dữ liệu nhập không hợp lệ
+Tại bước 4, email sai định dạng, mật khẩu < 6 ký tự, hoặc họ tên để trống.
+Hệ thống trả về lỗi 400 với thông báo cụ thể từng trường.
+Form giữ nguyên dữ liệu đã nhập để người dùng sửa.
+Điều Kiện Sau | Tài khoản mới được tạo trong bảng users với role tương ứng.
+Người dùng nhận JWT token và có thể sử dụng hệ thống ngay.
+Ghi Chú & BR | Business Rules liên quan:
+Email là duy nhất toàn hệ thống (UNIQUE constraint).
+Không yêu cầu xác minh email (out of scope).
+Use Case ID | UC-02 | Actors | Khách Hàng / Chủ Sân / Admin
+Tên Use Case | Đăng Nhập Hệ Thống | Đăng Nhập Hệ Thống | Đăng Nhập Hệ Thống |  | 
+Mô Tả Ngắn | Người dùng đã có tài khoản xác thực danh tính và nhận JWT token để sử dụng API. | Người dùng đã có tài khoản xác thực danh tính và nhận JWT token để sử dụng API. | Người dùng đã có tài khoản xác thực danh tính và nhận JWT token để sử dụng API.
+Điều Kiện Trước | Người dùng đã có tài khoản hợp lệ (is_active = 1).
+Luồng Chính
+(Main Flow) | Người dùng nhập email và mật khẩu.
+Hệ thống tìm tài khoản theo email.
+Hệ thống so sánh mật khẩu với hash BCrypt đã lưu.
+Hệ thống kiểm tra tài khoản is_active = 1.
+Hệ thống tạo JWT token (payload: userId, email, role) với thời hạn 24 giờ.
+Hệ thống trả về JWT token và thông tin người dùng (id, fullName, role, avatarUrl).
+Luồng Thay Thế
+A1 | Tài khoản bị khóa
+Tại bước 4, is_active = 0.
+Hệ thống trả về lỗi 403: "Tài khoản đã bị khóa. Vui lòng liên hệ Admin."
+Luồng Ngoại Lệ
+E1 | Email hoặc mật khẩu sai
+Tại bước 2 hoặc 3, không tìm thấy email hoặc mật khẩu không khớp.
+Hệ thống trả về lỗi 401: "Email hoặc mật khẩu không đúng." (không nêu rõ cái nào sai).
+Điều Kiện Sau | Người dùng nhận JWT token và có thể gọi các API cần xác thực.
+Token được lưu phía client (localStorage hoặc cookie).
+Ghi Chú & BR | Business Rules liên quan:
+JWT token hết hạn sau 24 giờ.
+Mỗi lần đăng nhập tạo token mới, không invalidate token cũ (stateless).
+Use Case ID | UC-03 | Actors | Khách Hàng
+Tên Use Case | Tìm Kiếm Cơ Sở Thể Thao | Tìm Kiếm Cơ Sở Thể Thao | Tìm Kiếm Cơ Sở Thể Thao |  | 
+Mô Tả Ngắn | Khách hàng tìm kiếm cơ sở thể thao phù hợp theo vị trí, loại môn và từ khóa. | Khách hàng tìm kiếm cơ sở thể thao phù hợp theo vị trí, loại môn và từ khóa. | Khách hàng tìm kiếm cơ sở thể thao phù hợp theo vị trí, loại môn và từ khóa.
+Điều Kiện Trước | Có ít nhất một cơ sở với status = APPROVED trong hệ thống.
+Luồng Chính
+(Main Flow) | Khách hàng truy cập trang tìm kiếm (không yêu cầu đăng nhập).
+Khách hàng nhập bộ lọc: quận/huyện, thành phố, loại môn thể thao, từ khóa tên sân (tùy chọn).
+Hệ thống truy vấn database lấy các cơ sở status = APPROVED, phù hợp bộ lọc.
+Hệ thống trả về danh sách cơ sở, mỗi cơ sở gồm: tên, địa chỉ, ảnh đại diện, điểm đánh giá trung bình, các loại sân.
+Khách hàng xem danh sách và chọn cơ sở muốn xem chi tiết (→ UC-04).
+Luồng Thay Thế
+A1 | Không có kết quả phù hợp
+Hệ thống trả về danh sách rỗng.
+Giao diện hiển thị thông báo: "Không tìm thấy sân phù hợp. Thử thay đổi bộ lọc."
+Điều Kiện Sau | Khách hàng thấy danh sách cơ sở đã lọc.
+Ghi Chú & BR | Business Rules liên quan:
+Chỉ hiển thị cơ sở có status = APPROVED.
+Kết quả không bao gồm cơ sở PENDING, REJECTED, SUSPENDED.
+Use Case ID | UC-04 | Actors | Khách Hàng
+Tên Use Case | Xem Chi Tiết Cơ Sở & Lịch Trống | Xem Chi Tiết Cơ Sở & Lịch Trống | Xem Chi Tiết Cơ Sở & Lịch Trống |  | 
+Mô Tả Ngắn | Khách hàng xem thông tin đầy đủ của cơ sở và kiểm tra lịch trống của từng sân theo ngày. | Khách hàng xem thông tin đầy đủ của cơ sở và kiểm tra lịch trống của từng sân theo ngày. | Khách hàng xem thông tin đầy đủ của cơ sở và kiểm tra lịch trống của từng sân theo ngày.
+Điều Kiện Trước | Cơ sở có status = APPROVED.
+Khách hàng đã chọn cơ sở từ danh sách tìm kiếm.
+Luồng Chính
+(Main Flow) | Khách hàng nhấn vào cơ sở muốn xem.
+Hệ thống trả về thông tin cơ sở: tên, địa chỉ, mô tả, giờ mở cửa, gallery ảnh, avg_rating, danh sách sân.
+Khách hàng chọn loại sân và ngày muốn đặt.
+Hệ thống truy vấn bảng bookings để xác định khung giờ đã được đặt cho sân đó trong ngày đó.
+Hệ thống hiển thị lịch: khung giờ còn trống (màu xanh) và đã đặt (màu đỏ) cùng giá tiền.
+Khách hàng chọn khung giờ trống → chuyển sang UC-05 (Đặt Sân).
+Luồng Thay Thế
+A1 | Tất cả khung giờ đã đặt
+Toàn bộ time slot trong ngày đã có booking active.
+Hệ thống hiển thị "Hết sân trong ngày này" và gợi ý chọn ngày khác.
+Điều Kiện Sau | Khách hàng biết khung giờ nào còn trống và giá tương ứng.
+Ghi Chú & BR | Business Rules liên quan:
+Khung giờ được coi là đã đặt khi có booking với status IN (PENDING_CONFIRM, CONFIRMED, CHECKED_IN).
+Ghi chú: Không yêu cầu đăng nhập để xem lịch và chi tiết cơ sở.
+Use Case ID | UC-05 | Actors | Khách Hàng, VNPay
+Tên Use Case | Đặt Sân & Thanh Toán Đặt Cọc | Đặt Sân & Thanh Toán Đặt Cọc | Đặt Sân & Thanh Toán Đặt Cọc |  | 
+Mô Tả Ngắn | Khách hàng xác nhận đặt sân và thanh toán đặt cọc qua VNPay để hoàn tất booking. | Khách hàng xác nhận đặt sân và thanh toán đặt cọc qua VNPay để hoàn tất booking. | Khách hàng xác nhận đặt sân và thanh toán đặt cọc qua VNPay để hoàn tất booking.
+Điều Kiện Trước | Khách hàng đã đăng nhập (role = CUSTOMER).
+Khách hàng đã chọn sân, ngày và khung giờ còn trống (từ UC-04).
+Cơ sở có status = APPROVED, sân is_active = 1.
+Luồng Chính
+(Main Flow) | Khách hàng xác nhận thông tin đặt sân: sân, ngày, khung giờ, tổng tiền, số tiền đặt cọc.
+Hệ thống kiểm tra lần cuối khung giờ chưa bị đặt bởi người khác (tránh race condition).
+Hệ thống tạo booking với status = PENDING_PAYMENT, tính commission_amount.
+Hệ thống tạo URL thanh toán VNPay với vnp_TxnRef = booking_code.
+Hệ thống redirect khách sang trang thanh toán VNPay.
+Khách hàng hoàn tất thanh toán trên VNPay.
+VNPay gửi IPN callback về server, hệ thống xác minh chữ ký HMAC-SHA512.
+Hệ thống cập nhật payment = SUCCESS.
+Nếu auto_confirm = 1: booking chuyển sang CONFIRMED, gửi thông báo cho cả hai bên.
+Nếu auto_confirm = 0: booking chuyển sang PENDING_CONFIRM, gửi thông báo cho chủ sân.
+Luồng Thay Thế
+A1 | Khách hàng hủy bỏ thanh toán VNPay
+Khách nhấn "Quay lại" trên trang VNPay.
+VNPay redirect về returnUrl với mã lỗi.
+Hệ thống giữ booking ở trạng thái PENDING_PAYMENT.
+Sau 15 phút không thanh toán, hệ thống tự hủy booking (scheduled job).
+Luồng Thay Thế
+A2 | auto_confirm = 0, chủ sân từ chối
+Chủ sân xem booking PENDING_CONFIRM và từ chối kèm lý do.
+Booking chuyển sang REJECTED.
+Hệ thống tạo lệnh hoàn tiền 100% qua VNPay Refund API.
+Khách hàng nhận thông báo và tiền được hoàn lại.
+Luồng Ngoại Lệ
+E1 | Trùng lịch (race condition)
+Tại bước 2, phát hiện đã có booking active trùng sân/ngày/giờ.
+Hệ thống trả về lỗi 409: "Rất tiếc, sân vừa được đặt bởi người khác. Vui lòng chọn khung giờ khác."
+Booking không được tạo.
+Luồng Ngoại Lệ
+E2 | Xác minh chữ ký VNPay thất bại
+Tại bước 7, chữ ký HMAC không khớp.
+Hệ thống log lỗi bảo mật, không cập nhật trạng thái booking.
+Trả về lỗi 400 cho VNPay.
+Điều Kiện Sau | Booking được tạo với trạng thái CONFIRMED hoặc PENDING_CONFIRM.
+Payment record được lưu với status = SUCCESS.
+Cả khách hàng và chủ sân nhận thông báo.
+Ghi Chú & BR | Business Rules liên quan:
+BR-01: Không cho phép 2 booking active trùng sân/ngày/giờ.
+BR-03: Booking chỉ confirmed sau khi payment SUCCESS.
+BR-04: auto_confirm quyết định trạng thái sau thanh toán.
+BR-07: commission_amount được tính và lưu ngay lúc tạo booking.
+Use Case ID | UC-06 | Actors | Khách Hàng, VNPay
+Tên Use Case | Hủy Đặt Sân & Hoàn Tiền | Hủy Đặt Sân & Hoàn Tiền | Hủy Đặt Sân & Hoàn Tiền |  | 
+Mô Tả Ngắn | Khách hàng hủy booking đã xác nhận và nhận hoàn tiền đặt cọc nếu đủ điều kiện thời gian. | Khách hàng hủy booking đã xác nhận và nhận hoàn tiền đặt cọc nếu đủ điều kiện thời gian. | Khách hàng hủy booking đã xác nhận và nhận hoàn tiền đặt cọc nếu đủ điều kiện thời gian.
+Điều Kiện Trước | Khách hàng đã đăng nhập.
+Booking có status = CONFIRMED hoặc PENDING_CONFIRM.
+Booking thuộc về khách hàng đang đăng nhập.
+Luồng Chính
+(Main Flow) | Khách hàng vào mục "Lịch sử đặt sân", chọn booking muốn hủy.
+Hệ thống tính khoảng cách từ thời điểm hiện tại đến giờ thi đấu.
+Khoảng cách ≥ cancel_before_hours của cơ sở → đủ điều kiện hoàn tiền.
+Hệ thống hiển thị thông báo xác nhận: "Bạn sẽ được hoàn X VNĐ. Xác nhận hủy?"
+Khách hàng xác nhận hủy.
+Hệ thống cập nhật booking → CANCELLED, lưu cancelled_at và cancel_reason.
+Hệ thống tạo payment record loại REFUND và gọi VNPay Refund API.
+VNPay xử lý hoàn tiền, hệ thống cập nhật payment REFUND → SUCCESS.
+Hệ thống gửi thông báo hủy cho khách và chủ sân.
+Luồng Thay Thế
+A1 | Hủy muộn – không đủ điều kiện hoàn tiền
+Tại bước 3, khoảng cách < cancel_before_hours.
+Hệ thống hiển thị: "Đã quá thời hạn hủy. Hủy sân sẽ không được hoàn tiền đặt cọc."
+Khách hàng có thể chọn tiếp tục hủy (mất tiền) hoặc giữ nguyên booking.
+Nếu tiếp tục: booking → CANCELLED, không tạo REFUND.
+Luồng Ngoại Lệ
+E1 | VNPay Refund thất bại
+VNPay trả về lỗi khi refund.
+Hệ thống vẫn cập nhật booking → CANCELLED.
+Payment REFUND được đánh dấu FAILED, admin được thông báo để xử lý thủ công.
+Điều Kiện Sau | Booking có status = CANCELLED.
+Khách hàng nhận lại tiền đặt cọc (nếu đủ điều kiện) trong 3–5 ngày làm việc.
+Khung giờ đó mở lại cho khách khác có thể đặt.
+Ghi Chú & BR | Business Rules liên quan:
+BR-05: Hoàn 100% nếu hủy trước cancel_before_hours, không hoàn nếu hủy trễ.
+Use Case ID | UC-07 | Actors | Khách Hàng
+Tên Use Case | Đánh Giá Cơ Sở Sau Sử Dụng | Đánh Giá Cơ Sở Sau Sử Dụng | Đánh Giá Cơ Sở Sau Sử Dụng |  | 
+Mô Tả Ngắn | Khách hàng gửi đánh giá sao và nhận xét về cơ sở sau khi hoàn thành buổi chơi. | Khách hàng gửi đánh giá sao và nhận xét về cơ sở sau khi hoàn thành buổi chơi. | Khách hàng gửi đánh giá sao và nhận xét về cơ sở sau khi hoàn thành buổi chơi.
+Điều Kiện Trước | Khách hàng đã đăng nhập.
+Booking có status = COMPLETED.
+Booking chưa được đánh giá trước đó (reviews.booking_id chưa tồn tại).
+Luồng Chính
+(Main Flow) | Khách hàng vào danh sách booking, chọn booking COMPLETED có nút "Đánh giá".
+Hệ thống hiển thị form: chọn 1–5 sao, nhập nhận xét (tùy chọn).
+Khách hàng điền đánh giá và nhấn "Gửi".
+Hệ thống lưu review với is_visible = 1.
+Hệ thống cập nhật avg_rating và total_reviews trong bảng facilities.
+Hệ thống gửi thông báo cho chủ sân về đánh giá mới.
+Luồng Ngoại Lệ
+E1 | Booking chưa COMPLETED
+Hệ thống trả về lỗi 403: "Bạn chỉ có thể đánh giá sau khi hoàn thành buổi chơi."
+Luồng Ngoại Lệ
+E2 | Đã đánh giá booking này
+Hệ thống trả về lỗi 409: "Bạn đã đánh giá booking này rồi."
+Điều Kiện Sau | Review được lưu và hiển thị công khai trên trang cơ sở.
+avg_rating của cơ sở được cập nhật.
+Ghi Chú & BR | Business Rules liên quan:
+BR-06: Chỉ booking COMPLETED được đánh giá, mỗi booking chỉ 1 review.
+Use Case ID | UC-08 | Actors | Chủ Sân
+Tên Use Case | Đăng Ký Cơ Sở Thể Thao (Chủ Sân) | Đăng Ký Cơ Sở Thể Thao (Chủ Sân) | Đăng Ký Cơ Sở Thể Thao (Chủ Sân) |  | 
+Mô Tả Ngắn | Chủ sân tạo hồ sơ cơ sở thể thao mới để đăng ký tham gia nền tảng, chờ Admin duyệt. | Chủ sân tạo hồ sơ cơ sở thể thao mới để đăng ký tham gia nền tảng, chờ Admin duyệt. | Chủ sân tạo hồ sơ cơ sở thể thao mới để đăng ký tham gia nền tảng, chờ Admin duyệt.
+Điều Kiện Trước | Chủ sân đã đăng nhập với role = OWNER.
+Luồng Chính
+(Main Flow) | Chủ sân vào mục "Quản lý cơ sở" → "Thêm cơ sở mới".
+Chủ sân điền thông tin: tên, địa chỉ, quận, thành phố, mô tả, giờ mở/đóng cửa, số điện thoại.
+Chủ sân upload ít nhất 1 ảnh đại diện.
+Chủ sân thiết lập: % hoa hồng mặc định (hệ thống gợi ý), chế độ xác nhận (auto/manual), số giờ hủy.
+Chủ sân nhấn "Nộp hồ sơ".
+Hệ thống lưu facility với status = PENDING.
+Hệ thống gửi thông báo cho Admin về cơ sở mới cần duyệt.
+Hệ thống thông báo cho chủ sân: "Hồ sơ đã được gửi, chờ Admin phê duyệt."
+Luồng Ngoại Lệ
+E1 | Thiếu thông tin bắt buộc
+Hệ thống trả về lỗi 400 với danh sách trường còn thiếu.
+Form giữ lại dữ liệu đã nhập.
+Điều Kiện Sau | Facility được tạo với status = PENDING trong database.
+Admin nhận thông báo để duyệt.
+Ghi Chú & BR | Business Rules liên quan:
+BR-08: Cơ sở mới luôn ở trạng thái PENDING.
+Chỉ sau khi APPROVED, khách hàng mới thấy cơ sở.
+Use Case ID | UC-09 | Actors | Chủ Sân
+Tên Use Case | Cấu Hình Khung Giờ & Giá (Chủ Sân) | Cấu Hình Khung Giờ & Giá (Chủ Sân) | Cấu Hình Khung Giờ & Giá (Chủ Sân) |  | 
+Mô Tả Ngắn | Chủ sân thiết lập các khung giờ hoạt động và giá thuê cho từng sân, có thể khác nhau theo ngày trong tuần. | Chủ sân thiết lập các khung giờ hoạt động và giá thuê cho từng sân, có thể khác nhau theo ngày trong tuần. | Chủ sân thiết lập các khung giờ hoạt động và giá thuê cho từng sân, có thể khác nhau theo ngày trong tuần.
+Điều Kiện Trước | Chủ sân đã đăng nhập với role = OWNER.
+Cơ sở đã được APPROVED, sân đã được tạo.
+Luồng Chính
+(Main Flow) | Chủ sân chọn cơ sở → chọn sân cụ thể → mục "Cấu hình khung giờ".
+Hệ thống hiển thị danh sách time slot hiện tại (nếu có).
+Chủ sân nhấn "Thêm khung giờ mới".
+Chủ sân điền: giờ bắt đầu, giờ kết thúc, giá (VNĐ), % đặt cọc, áp dụng ngày nào (tất cả hoặc chọn thứ cụ thể).
+Hệ thống kiểm tra không có khung giờ trùng nhau trong cùng ngày.
+Hệ thống lưu time slot mới với is_active = 1.
+Chủ sân lặp lại bước 3–6 để thêm nhiều khung giờ khác nhau (ví dụ: giờ vàng chiều tối giá cao hơn).
+Luồng Thay Thế
+A1 | Chỉnh sửa khung giờ hiện có
+Chủ sân chọn time slot muốn sửa.
+Hệ thống cho phép sửa giá và % đặt cọc (không đổi giờ nếu đã có booking).
+Hệ thống lưu và áp dụng cho các booking mới, không ảnh hưởng booking cũ đã tạo.
+Luồng Thay Thế
+A2 | Tắt khung giờ (không xóa)
+Chủ sân tắt is_active = 0 cho time slot.
+Khung giờ này không hiển thị cho khách đặt mới.
+Booking cũ đã đặt không bị ảnh hưởng.
+Luồng Ngoại Lệ
+E1 | Khung giờ bị trùng
+Hệ thống phát hiện time slot mới trùng với slot đã có cho cùng sân và ngày.
+Trả về lỗi 400: "Khung giờ này bị trùng với cấu hình đã có. Vui lòng kiểm tra lại."
+Điều Kiện Sau | Time slot được lưu và hiển thị trên lịch cho khách đặt.
+Ghi Chú & BR | Business Rules liên quan:
+BR-09: Slot có day_of_week cụ thể ưu tiên hơn slot day_of_week = NULL cùng ngày.
+Use Case ID | UC-10 | Actors | Chủ Sân
+Tên Use Case | Xác Nhận / Từ Chối Đặt Sân (Chủ Sân – Manual Mode) | Xác Nhận / Từ Chối Đặt Sân (Chủ Sân – Manual Mode) | Xác Nhận / Từ Chối Đặt Sân (Chủ Sân – Manual Mode) |  | 
+Mô Tả Ngắn | Khi cơ sở ở chế độ xác nhận thủ công, chủ sân xem và quyết định chấp nhận hoặc từ chối từng booking. | Khi cơ sở ở chế độ xác nhận thủ công, chủ sân xem và quyết định chấp nhận hoặc từ chối từng booking. | Khi cơ sở ở chế độ xác nhận thủ công, chủ sân xem và quyết định chấp nhận hoặc từ chối từng booking.
+Điều Kiện Trước | Chủ sân đã đăng nhập với role = OWNER.
+Cơ sở có auto_confirm = 0 (chế độ thủ công).
+Có booking với status = PENDING_CONFIRM cho cơ sở này.
+Luồng Chính
+(Main Flow) | Chủ sân vào mục "Booking chờ xác nhận".
+Hệ thống hiển thị danh sách booking PENDING_CONFIRM: tên khách, sân, ngày, khung giờ, số tiền.
+Chủ sân chọn booking cần xử lý và nhấn "Xác nhận".
+Booking chuyển sang status = CONFIRMED.
+Hệ thống gửi thông báo cho khách hàng: "Đặt sân đã được xác nhận!"
+Luồng Thay Thế
+A1 | Từ chối booking
+Tại bước 3, chủ sân nhấn "Từ chối" và nhập lý do.
+Booking chuyển sang REJECTED.
+Hệ thống tạo lệnh hoàn tiền 100% qua VNPay.
+Gửi thông báo cho khách kèm lý do từ chối.
+Điều Kiện Sau | Booking được CONFIRMED (khách sân chắc chắn) hoặc REJECTED (tiền hoàn lại).
+Ghi Chú & BR | Business Rules liên quan:
+Chủ sân chỉ có thể xác nhận/từ chối booking của cơ sở mình quản lý.
+Ghi chú: UC này chỉ áp dụng khi auto_confirm = 0. Với auto_confirm = 1, bước này bị bỏ qua.
+Use Case ID | UC-11 | Actors | Chủ Sân
+Tên Use Case | Check-In Khách Đến Sân | Check-In Khách Đến Sân | Check-In Khách Đến Sân |  | 
+Mô Tả Ngắn | Chủ sân xác nhận khách hàng đã đến và bắt đầu sử dụng sân. | Chủ sân xác nhận khách hàng đã đến và bắt đầu sử dụng sân. | Chủ sân xác nhận khách hàng đã đến và bắt đầu sử dụng sân.
+Điều Kiện Trước | Chủ sân đã đăng nhập với role = OWNER.
+Booking có status = CONFIRMED.
+Thời điểm check-in trong khoảng giờ thi đấu (hoặc trước tối đa 30 phút).
+Luồng Chính
+(Main Flow) | Khách hàng đến sân và trình booking_code (hoặc QR code).
+Chủ sân tìm kiếm booking theo booking_code trong hệ thống.
+Hệ thống hiển thị thông tin booking: tên khách, sân, ngày, khung giờ, trạng thái.
+Chủ sân xác nhận đúng khách và nhấn "Check-in".
+Hệ thống tạo record trong bảng check_ins với checked_in_at = now().
+Booking chuyển sang status = CHECKED_IN.
+Hệ thống gửi thông báo cho khách: "Đã check-in thành công!"
+Luồng Thay Thế
+A1 | Booking không tìm thấy
+Hệ thống không tìm thấy booking với mã nhập.
+Trả về thông báo: "Không tìm thấy booking. Vui lòng kiểm tra lại mã."
+Luồng Ngoại Lệ
+E1 | Booking không ở trạng thái CONFIRMED
+Booking có status khác CONFIRMED (đã hủy, đã check-in, v.v.).
+Hệ thống trả về lỗi 400 kèm trạng thái hiện tại của booking.
+Điều Kiện Sau | Check-in record được tạo trong bảng check_ins.
+Booking status = CHECKED_IN.
+Ghi Chú & BR | Business Rules liên quan:
+BR-10: Chỉ booking CONFIRMED được check-in.
+Use Case ID | UC-12 | Actors | Admin
+Tên Use Case | Duyệt Cơ Sở Mới (Admin) | Duyệt Cơ Sở Mới (Admin) | Duyệt Cơ Sở Mới (Admin) |  | 
+Mô Tả Ngắn | Admin xem xét hồ sơ cơ sở thể thao mới đăng ký và quyết định phê duyệt hoặc từ chối. | Admin xem xét hồ sơ cơ sở thể thao mới đăng ký và quyết định phê duyệt hoặc từ chối. | Admin xem xét hồ sơ cơ sở thể thao mới đăng ký và quyết định phê duyệt hoặc từ chối.
+Điều Kiện Trước | Admin đã đăng nhập với role = ADMIN.
+Có facility với status = PENDING trong hệ thống.
+Luồng Chính
+(Main Flow) | Admin vào mục "Duyệt cơ sở" → danh sách PENDING.
+Admin chọn cơ sở và xem chi tiết hồ sơ: tên, địa chỉ, ảnh, thông tin chủ sân.
+Admin kiểm tra thông tin hợp lệ.
+Admin nhấn "Phê duyệt".
+Hệ thống cập nhật facility.status = APPROVED.
+Hệ thống tạo record trong facility_approval_logs với action = APPROVED.
+Hệ thống gửi thông báo cho chủ sân: "Cơ sở của bạn đã được phê duyệt!"
+Luồng Thay Thế
+A1 | Từ chối hồ sơ
+Tại bước 4, Admin nhấn "Từ chối" và nhập lý do bắt buộc.
+Hệ thống cập nhật status = REJECTED.
+Ghi log facility_approval_logs với action = REJECTED, reason.
+Thông báo cho chủ sân kèm lý do từ chối.
+Luồng Thay Thế
+A2 | Đình chỉ cơ sở đã APPROVED
+Admin chọn cơ sở APPROVED → nhấn "Đình chỉ" kèm lý do.
+status = SUSPENDED, ghi log action = SUSPENDED.
+Cơ sở bị ẩn khỏi tìm kiếm, booking mới không thể tạo.
+Điều Kiện Sau | Cơ sở chuyển sang trạng thái phù hợp, lịch sử duyệt được ghi lại.
+Chủ sân nhận thông báo kết quả.
+Ghi Chú & BR | Business Rules liên quan:
+BR-08: Chỉ Admin mới có thể thay đổi trạng thái cơ sở.
+Mỗi thao tác duyệt đều tạo record trong facility_approval_logs.
+Use Case ID | UC-13 | Actors | Admin
+Tên Use Case | Quản Lý Chủ Sân (Admin – CRUD) | Quản Lý Chủ Sân (Admin – CRUD) | Quản Lý Chủ Sân (Admin – CRUD) |  | 
+Mô Tả Ngắn | Admin xem, tìm kiếm và quản lý tài khoản các chủ sân trên nền tảng. | Admin xem, tìm kiếm và quản lý tài khoản các chủ sân trên nền tảng. | Admin xem, tìm kiếm và quản lý tài khoản các chủ sân trên nền tảng.
+Điều Kiện Trước | Admin đã đăng nhập với role = ADMIN.
+Luồng Chính
+(Main Flow) | Admin vào mục "Quản lý chủ sân".
+Hệ thống hiển thị danh sách các user có role = OWNER: tên, email, số điện thoại, số cơ sở, trạng thái.
+Admin tìm kiếm theo tên hoặc email.
+Admin chọn chủ sân để xem chi tiết: thông tin cá nhân, danh sách cơ sở, lịch sử giao dịch.
+Luồng Thay Thế
+A1 | Khóa tài khoản chủ sân
+Admin nhấn "Khóa tài khoản" và nhập lý do.
+Hệ thống cập nhật users.is_active = 0 cho chủ sân.
+Tất cả cơ sở của chủ sân này tự động bị SUSPENDED.
+Chủ sân không thể đăng nhập.
+Luồng Thay Thế
+A2 | Mở khóa tài khoản
+Admin nhấn "Mở khóa".
+is_active = 1, chủ sân có thể đăng nhập lại.
+Cơ sở cần được Admin APPROVE lại thủ công nếu muốn hoạt động.
+Điều Kiện Sau | Trạng thái tài khoản chủ sân được cập nhật theo hành động của Admin.
+Ghi Chú & BR | Business Rules liên quan:
+Admin không thể xóa tài khoản (chỉ khóa) để giữ lịch sử giao dịch.
+Use Case ID | UC-14 | Actors | Admin
+Tên Use Case | Quản Lý Danh Mục Loại Sân (Admin – CRUD) | Quản Lý Danh Mục Loại Sân (Admin – CRUD) | Quản Lý Danh Mục Loại Sân (Admin – CRUD) |  | 
+Mô Tả Ngắn | Admin thêm, sửa, ẩn các loại môn thể thao hiển thị trên nền tảng. | Admin thêm, sửa, ẩn các loại môn thể thao hiển thị trên nền tảng. | Admin thêm, sửa, ẩn các loại môn thể thao hiển thị trên nền tảng.
+Điều Kiện Trước | Admin đã đăng nhập với role = ADMIN.
+Luồng Chính
+(Main Flow) | Admin vào mục "Danh mục loại sân".
+Hệ thống hiển thị danh sách sport_types hiện có.
+Admin nhấn "Thêm loại sân mới".
+Admin điền tên, mô tả và upload icon.
+Hệ thống lưu sport_type mới với is_active = 1.
+Loại sân mới hiển thị cho chủ sân chọn khi tạo sân.
+Luồng Thay Thế
+A1 | Sửa thông tin loại sân
+Admin chọn loại sân → chỉnh sửa tên, mô tả, icon.
+Lưu thay đổi, cập nhật ngay trên giao diện.
+Luồng Thay Thế
+A2 | Ẩn loại sân
+Admin tắt is_active = 0.
+Loại sân không hiển thị khi tìm kiếm hoặc tạo sân mới.
+Sân đã tạo trước đó không bị ảnh hưởng.
+Luồng Ngoại Lệ
+E1 | Tên loại sân đã tồn tại
+Hệ thống kiểm tra tên trùng lặp.
+Trả về lỗi 409: "Loại sân này đã tồn tại."
+Điều Kiện Sau | Danh mục loại sân được cập nhật theo hành động của Admin.
+Ghi Chú & BR | Business Rules liên quan:
+Admin không xóa loại sân nếu đã có sân đang dùng, chỉ ẩn (is_active = 0).
+Use Case Nguồn | Quan Hệ | Use Case Đích | Mô Tả
+UC-05
+Đặt Sân | <<include>> | UC-04
+Xem Lịch Trống | Bắt buộc xem lịch trước khi đặt
+UC-05
+Đặt Sân | <<include>> | UC-02
+Đăng Nhập | Phải đăng nhập để đặt sân
+UC-06
+Hủy Sân | <<include>> | UC-02
+Đăng Nhập | Phải đăng nhập để hủy
+UC-07
+Đánh Giá | <<include>> | UC-05
+Đặt Sân | Chỉ đánh giá sau khi đã đặt & hoàn thành
+UC-10
+Xác Nhận | <<extend>> | UC-05
+Đặt Sân | Chỉ khi auto_confirm = 0
+UC-11
+Check-In | <<extend>> | UC-10
+Xác Nhận | Check-in sau khi confirmed
+UC-09
+Cấu Hình Giờ | <<include>> | UC-08
+Đăng Ký Sân | Phải tạo sân trước khi cấu hình giờ
+UC-12
+Duyệt Sân | <<extend>> | UC-08
+Đăng Ký Sân | Admin duyệt sau khi chủ sân nộp hồ sơ
+
+
+================================================================================
+FILE: workflows.docx
+================================================================================
+
+SPORTS FACILITY BOOKING SYSTEM
+Workflows – Luồng Nghiệp Vụ Chi Tiết
+1. Tổng Quan Workflows
+8 workflow bao phủ toàn bộ luồng nghiệp vụ chính của hệ thống, từ đặt sân đến thanh toán, xác nhận, check-in và quản trị. Mỗi workflow trình bày tuần tự các bước, tác nhân, quyết định phân nhánh và điểm kết thúc.
+1.1 Bảng Ký Hiệu Màu Sắc
+2. Chi Tiết Từng Workflow
+WF-01 – Tìm Kiếm Sân & Xem Lịch Trống
+Luồng này không yêu cầu đăng nhập. Khách hàng tìm cơ sở phù hợp, xem lịch trống và chọn slot. Kết thúc khi chọn được slot → sang WF-02.
+WF-02 – Đặt Sân & Thanh Toán VNPay
+Luồng trung tâm của hệ thống. Yêu cầu đăng nhập CUSTOMER. Xử lý race condition, tích hợp VNPay IPN và tự động/thủ công xác nhận booking.
+WF-03 – Xác Nhận / Từ Chối Đặt Sân (Chủ Sân)
+Chỉ áp dụng khi cơ sở có auto_confirm = 0. Chủ sân nhận thông báo và quyết định CONFIRM hoặc REJECT. Khi REJECT, hệ thống tự hoàn tiền cho khách.
+WF-04 – Check-In Khách Đến Sân
+Chủ sân xác nhận khách đã đến và sử dụng sân. Sau khi hết giờ, hệ thống tự chuyển CHECKED_IN → COMPLETED để khách có thể đánh giá.
+WF-05 – Đánh Giá Cơ Sở Sau Sử Dụng
+Khách hàng chỉ được đánh giá sau khi booking đạt COMPLETED. Mỗi booking chỉ được đánh giá 1 lần. avg_rating cơ sở được cập nhật tự động.
+WF-06 – Hủy Sân & Hoàn Tiền
+Khách hàng hủy booking đã CONFIRMED. Điều kiện hoàn tiền phụ thuộc cancel_before_hours của từng cơ sở. VNPay Refund API được gọi khi đủ điều kiện.
+WF-07 – Đăng Ký & Duyệt Cơ Sở Mới
+Chủ sân đăng ký cơ sở mới, Admin xem xét và duyệt. Sau khi APPROVED, chủ sân cấu hình sân và giờ để khách có thể đặt.
+WF-08 – Xử Lý VNPay IPN (Luồng Kỹ Thuật)
+Luồng kỹ thuật chi tiết nhất: server-to-server callback từ VNPay. Bao gồm xác minh HMAC-SHA512, idempotency check và xử lý tất cả các nhánh kết quả.
+3. Vòng Đời Booking (Booking Status FSM)
+Finite State Machine – Mô tả đầy đủ các trạng thái hợp lệ và điều kiện chuyển trạng thái của một booking.
+4. Liên Kết Giữa Các Workflows
+Sơ đồ liên kết cho thấy cách các workflow kết nối với nhau qua các điểm chuyển tiếp.
+5. Thống Kê & Tóm Tắt
+Tài liệu | Workflows Documentation v1.0
+Số Workflow | 8 Workflows (WF-01 → WF-08)
+Liên kết | Requirements v1.0 · Use Case Spec v1.0 · API Design v1.0
+Ký hiệu | Bảng màu sắc theo cấp độ tác nhân & loại bước
+ID | Tên Workflow | Tác Nhân | UC Liên Quan | Phạm Vi
+WF-01 | Tìm Kiếm & Xem Lịch Trống | Khách Hàng | UC-03, UC-04 | Từ tìm kiếm đến chọn slot
+WF-02 | Đặt Sân & Thanh Toán VNPay | Khách Hàng, VNPay, Hệ Thống | UC-05 | Từ xác nhận đặt đến booking CONFIRMED/PENDING
+WF-03 | Xác Nhận / Từ Chối Đặt Sân | Chủ Sân, Hệ Thống | UC-10 | Khi auto_confirm=0, chủ sân duyệt thủ công
+WF-04 | Check-In Khách Đến Sân | Chủ Sân, Khách Hàng, Hệ Thống | UC-11 | Từ khách đến đến CHECKED_IN → COMPLETED
+WF-05 | Đánh Giá Sau Sử Dụng | Khách Hàng, Chủ Sân | UC-07 | Từ booking COMPLETED đến review công khai
+WF-06 | Hủy Sân & Hoàn Tiền | Khách Hàng, VNPay, Hệ Thống | UC-06 | Kiểm tra điều kiện hoàn tiền, refund VNPay
+WF-07 | Đăng Ký & Duyệt Cơ Sở | Chủ Sân, Admin, Hệ Thống | UC-08, UC-12 | Từ đăng ký đến cơ sở APPROVED sẵn sàng
+WF-08 | Xử Lý VNPay IPN (Chi Tiết) | VNPay, Hệ Thống | API-29 | Luồng kỹ thuật xác minh & xử lý callback
+Ký Hiệu | Ý Nghĩa
+▶ Bắt đầu (Start) | Điểm khởi đầu luồng
+⚙ Hệ thống (System) | Hành động tự động của backend
+Người dùng (User) | Hành động của người dùng
+⬡ Bên ngoài (External) | VNPay, email hoặc service bên thứ 3
+◆ Quyết định (Decision) | Điều kiện phân nhánh luồng
+↩ Luồng thay thế (Alt) | Kịch bản thay thế hợp lệ
+✕ Luồng ngoại lệ (Error) | Lỗi hoặc điều kiện không thỏa mãn
+✓ Kết thúc (End) | Kết quả cuối của luồng
+WF-01: Tìm Kiếm Sân & Xem Lịch Trống | WF-01: Tìm Kiếm Sân & Xem Lịch Trống | WF-01: Tìm Kiếm Sân & Xem Lịch Trống | WF-01: Tìm Kiếm Sân & Xem Lịch Trống
+Bước | Tác Nhân | Hành Động / Quyết Định | Ghi Chú / API
+1 | Khách Hàng | ▶ Truy cập trang tìm kiếm sân | Không yêu cầu đăng nhập
+2 | Khách Hàng | Nhập bộ lọc: quận/huyện, loại môn, từ khóa tên sân | GET /api/facilities
+3 | Hệ Thống | ⚙ Query DB: trả về cơ sở status=APPROVED khớp bộ lọc | Chỉ APPROVED hiển thị
+4 | Khách Hàng | Xem danh sách kết quả, chọn cơ sở muốn xem | GET /api/facilities/{id}
+5 | Hệ Thống | ⚙ Trả về chi tiết: ảnh, giờ mở cửa, sân, avg_rating | 
+6 | Khách Hàng | Chọn loại sân và ngày muốn đặt | 
+7 | Hệ Thống | ⚙ Tính toán lịch trống: so sánh time_slots với bookings active | GET /api/courts/{id}/availability
+8 | Khách Hàng | Xem lịch: slot AVAILABLE (xanh) / BOOKED (đỏ) | 
+9 | Khách Hàng | ◆ Có slot phù hợp không? | 
+9a | Không có slot | ↩ Chọn ngày khác hoặc cơ sở khác → quay lại Bước 1 | 
+9b | Khách Hàng | ✓ Chọn slot phù hợp → tiếp tục sang WF-02 Đặt Sân | → WF-02
+WF-02: Đặt Sân & Thanh Toán VNPay | WF-02: Đặt Sân & Thanh Toán VNPay | WF-02: Đặt Sân & Thanh Toán VNPay | WF-02: Đặt Sân & Thanh Toán VNPay
+Bước | Tác Nhân | Hành Động / Quyết Định | Ghi Chú / API
+1 | Khách Hàng | ▶ Xác nhận thông tin đặt sân: sân, ngày, giờ, tổng tiền, % đặt cọc | Yêu cầu đăng nhập
+2 | Hệ Thống | ⚙ Kiểm tra lần cuối: slot chưa bị đặt bởi người khác (race condition lock) | DB-level conflict check
+3 | Hệ Thống | ◆ Slot còn trống không? | 
+3a | Slot bị đặt | ✕ HTTP 409 – "Rất tiếc, sân vừa được đặt bởi người khác" | Không tạo booking
+4 | Hệ Thống | ⚙ Tạo booking: status=PENDING_PAYMENT, tính commission_amount + deposit_amount | POST /api/bookings
+5 | Hệ Thống | ⚙ Tạo URL VNPay: ký HMAC-SHA512, gán vnp_TxnRef = booking_code | 
+6 | Khách Hàng | Được redirect sang trang thanh toán VNPay Sandbox | vnpayUrl redirect
+7 | Khách Hàng | Chọn ngân hàng, nhập thông tin thẻ/QR và thanh toán | VNPay Sandbox
+8 | VNPay | ◆ Thanh toán thành công? | 
+8a | Khách Hàng hủy | ↩ Redirect về app với lỗi → Booking giữ PENDING_PAYMENT, hết 15 phút tự hủy | Scheduled job cleanup
+9 | VNPay | ⬡ Gửi IPN callback về POST /api/payments/vnpay/ipn (server-to-server) | 
+10 | Hệ Thống | ⚙ Xác minh chữ ký HMAC-SHA512 của IPN | 
+11 | Hệ Thống | ◆ auto_confirm của cơ sở = ? | Cấu hình trên facility
+11a | auto_confirm=1 | ⚙ Booking → CONFIRMED tự động | Không cần chủ sân
+11b | auto_confirm=0 | ↩ Booking → PENDING_CONFIRM, thông báo chủ sân cần duyệt | → WF-03
+12 | Hệ Thống | ⚙ Gửi notification cho khách (CONFIRMED) và chủ sân | 
+13 | Kết quả | ✓ Booking đã CONFIRMED hoặc đang PENDING_CONFIRM chờ chủ sân | 
+WF-03: Xác Nhận / Từ Chối Đặt Sân (Manual Mode) | WF-03: Xác Nhận / Từ Chối Đặt Sân (Manual Mode) | WF-03: Xác Nhận / Từ Chối Đặt Sân (Manual Mode) | WF-03: Xác Nhận / Từ Chối Đặt Sân (Manual Mode)
+Bước | Tác Nhân | Hành Động / Quyết Định | Ghi Chú / API
+1 | Hệ Thống | ▶ Booking chuyển sang PENDING_CONFIRM sau thanh toán thành công | auto_confirm=0
+2 | Hệ Thống | ⚙ Gửi thông báo cho chủ sân: "Có đặt sân mới cần xác nhận" | Notification in-app
+3 | Chủ Sân | Đăng nhập, vào mục "Booking chờ xác nhận" | GET /api/facilities/{id}/bookings
+4 | Chủ Sân | Xem chi tiết: tên khách, sân, ngày giờ, số tiền | GET /api/bookings/{id}
+5 | Chủ Sân | ◆ Chấp nhận hay từ chối? | 
+5a | Chủ Sân | Nhấn "Xác nhận" → booking chuyển CONFIRMED | PATCH /api/bookings/{id}/confirm
+5b | Chủ Sân | ↩ Nhấn "Từ chối" + nhập lý do → booking chuyển REJECTED | PATCH /api/bookings/{id}/reject
+6a | Hệ Thống | ⚙ Gửi notification cho khách: "Đặt sân đã được xác nhận!" | 
+6b | Hệ Thống (Alt) | ⚙ Hoàn tiền 100% qua VNPay Refund API, gửi lý do từ chối cho khách | Payment REFUND
+7 | Kết quả | ✓ Booking=CONFIRMED (chờ check-in) hoặc REJECTED (tiền hoàn) | → WF-04
+WF-04: Check-In Khách Đến Sân | WF-04: Check-In Khách Đến Sân | WF-04: Check-In Khách Đến Sân | WF-04: Check-In Khách Đến Sân
+Bước | Tác Nhân | Hành Động / Quyết Định | Ghi Chú / API
+1 | Ngày thi đấu | ▶ Khách hàng đến cơ sở thể thao đúng giờ | Booking status=CONFIRMED
+2 | Khách Hàng | Trình booking_code hoặc QR code cho chủ sân | 
+3 | Chủ Sân | Tìm kiếm booking theo mã trên hệ thống | GET /api/bookings/{id}
+4 | Hệ Thống | ⚙ Hiển thị booking: tên khách, sân, giờ, trạng thái | 
+5 | Chủ Sân | ◆ Thông tin đúng và booking CONFIRMED? | 
+5a | Không hợp lệ | ✕ Booking không tìm thấy / sai trạng thái → thông báo lỗi | HTTP 400/404
+6 | Chủ Sân | Nhấn "Check-in" xác nhận khách đã đến | POST /api/bookings/{id}/checkin
+7 | Hệ Thống | ⚙ Tạo check_ins record, booking → CHECKED_IN | checked_in_at = NOW()
+8 | Hệ Thống | ⚙ Gửi notification cho khách: "Check-in thành công!" | 
+9 | Khách Hàng | Sử dụng sân trong khung giờ đã đặt | 
+10 | Hệ Thống | ⚙ Sau khi hết giờ: scheduled job tự chuyển CHECKED_IN → COMPLETED | Cron job mỗi 15 phút
+11 | Kết quả | ✓ Booking=COMPLETED → Khách có thể đánh giá cơ sở | → WF-05
+WF-05: Đánh Giá Cơ Sở Sau Sử Dụng | WF-05: Đánh Giá Cơ Sở Sau Sử Dụng | WF-05: Đánh Giá Cơ Sở Sau Sử Dụng | WF-05: Đánh Giá Cơ Sở Sau Sử Dụng
+Bước | Tác Nhân | Hành Động / Quyết Định | Ghi Chú / API
+1 | Khách Hàng | ▶ Nhận thông báo hoặc tự vào mục lịch sử đặt sân | Booking status=COMPLETED
+2 | Khách Hàng | Chọn booking COMPLETED có nút "Đánh giá" | 
+3 | Hệ Thống | ⚙ Kiểm tra: booking COMPLETED và chưa có review | 
+4 | Hệ Thống | ◆ Đủ điều kiện đánh giá? | 
+4a | Không hợp lệ | ✕ HTTP 403/409 nếu chưa COMPLETED hoặc đã review rồi | 
+5 | Khách Hàng | Chọn 1–5 sao, nhập nhận xét (tùy chọn), nhấn Gửi | POST /api/reviews
+6 | Hệ Thống | ⚙ Lưu review (is_visible=1), cập nhật avg_rating và total_reviews của cơ sở | Tính lại avg_rating
+7 | Hệ Thống | ⚙ Gửi notification cho chủ sân về đánh giá mới | type=REVIEW_NEW
+8 | Chủ Sân | ↩ (Tùy chọn) Chủ sân viết phản hồi owner_reply | PATCH /api/reviews/{id}/reply
+9 | Kết quả | ✓ Review công khai trên trang cơ sở, avg_rating đã cập nhật | 
+WF-06: Hủy Sân & Hoàn Tiền | WF-06: Hủy Sân & Hoàn Tiền | WF-06: Hủy Sân & Hoàn Tiền | WF-06: Hủy Sân & Hoàn Tiền
+Bước | Tác Nhân | Hành Động / Quyết Định | Ghi Chú / API
+1 | Khách Hàng | ▶ Vào mục "Lịch sử đặt sân", chọn booking muốn hủy | Booking status=CONFIRMED
+2 | Hệ Thống | ⚙ Tính khoảng cách: thời_điểm_hủy → giờ_thi_đấu (giờ) | 
+3 | Hệ Thống | ◆ Còn ≥ cancel_before_hours giờ không? | Cấu hình theo cơ sở
+3a | Đủ điều kiện | Hiển thị: "Bạn sẽ được hoàn X VNĐ. Xác nhận hủy?" | refundAmount = depositAmount
+3b | Không đủ điều kiện | ↩ Hiển thị cảnh báo: "Quá thời hạn, hủy sẽ mất tiền đặt cọc" | refundAmount = 0
+4 | Khách Hàng | Xác nhận hủy | PATCH /api/bookings/{id}/cancel
+5 | Hệ Thống | ⚙ Cập nhật booking → CANCELLED, lưu cancelled_at + cancel_reason | 
+6 | Hệ Thống | ◆ Có hoàn tiền không? | 
+6a | Hoàn tiền | ⚙ Tạo payment REFUND, gọi VNPay Refund API → payment=SUCCESS | PATCH /api/payments/vnpay/refund
+6b | Không hoàn | ↩ Không tạo REFUND, chỉ hủy booking | 
+7 | Hệ Thống | ⚙ Gửi notification hủy cho cả khách và chủ sân | type=BOOKING_CANCELLED
+8 | Kết quả | ✓ Booking=CANCELLED, slot mở lại cho người khác đặt | 
+WF-07: Đăng Ký & Duyệt Cơ Sở Mới | WF-07: Đăng Ký & Duyệt Cơ Sở Mới | WF-07: Đăng Ký & Duyệt Cơ Sở Mới | WF-07: Đăng Ký & Duyệt Cơ Sở Mới
+Bước | Tác Nhân | Hành Động / Quyết Định | Ghi Chú / API
+1 | Chủ Sân | ▶ Đăng ký tài khoản OWNER và đăng nhập | POST /api/auth/register
+2 | Chủ Sân | Tạo hồ sơ cơ sở: tên, địa chỉ, giờ mở cửa, ảnh, chính sách | POST /api/facilities
+3 | Hệ Thống | ⚙ Lưu facility với status=PENDING, gửi notification Admin | 
+4 | Admin | Nhận thông báo, vào mục "Duyệt cơ sở" xem hồ sơ | GET /api/admin/facilities?status=PENDING
+5 | Admin | ◆ Hồ sơ đầy đủ và hợp lệ? | 
+5a | Admin | Nhấn "Phê duyệt" → facility.status=APPROVED | PATCH /api/facilities/{id}/status
+5b | Admin | ↩ Nhấn "Từ chối" + nhập lý do → status=REJECTED | Lý do bắt buộc
+6 | Hệ Thống | ⚙ Ghi log vào facility_approval_logs, gửi notification cho chủ sân | 
+7 | Chủ Sân (APPROVED) | Thêm sân con (courts), cấu hình time slots, giá, % đặt cọc | POST /api/courts, POST /api/time-slots
+8 | Kết quả | ✓ Cơ sở APPROVED + sân + giờ đã cấu hình → Khách hàng có thể tìm và đặt | 
+WF-08: Xử Lý VNPay IPN Callback | WF-08: Xử Lý VNPay IPN Callback | WF-08: Xử Lý VNPay IPN Callback | WF-08: Xử Lý VNPay IPN Callback
+Bước | Tác Nhân | Hành Động / Quyết Định | Ghi Chú / API
+1 | Hệ Thống | ▶ Nhận IPN callback từ VNPay server (POST /api/payments/vnpay/ipn) | server-to-server, không qua browser
+2 | Hệ Thống | ⚙ Parse tham số VNPay: vnp_TxnRef, vnp_Amount, vnp_ResponseCode, vnp_SecureHash | 
+3 | Hệ Thống | ⚙ Tính lại HMAC-SHA512 từ query string + secret key | Verify integrity
+4 | Hệ Thống | ◆ Chữ ký hợp lệ? | 
+4a | Sai chữ ký | ✕ Trả về RspCode:97 – log cảnh báo bảo mật, KHÔNG cập nhật DB | Security alert
+5 | Hệ Thống | ⚙ Tìm booking theo vnp_TxnRef (= booking_code) | 
+6 | Hệ Thống | ◆ Booking tồn tại và đang PENDING_PAYMENT? | Idempotent check
+6a | Đã xử lý | ✕ Booking đã CONFIRMED trước đó → Trả về RspCode:02 (idempotent) | Tránh double-process
+7 | Hệ Thống | ◆ vnp_ResponseCode = "00" (thành công)? | 
+7a | Thanh toán thất bại | ↩ Payment=FAILED, booking giữ PENDING_PAYMENT, chờ retry hoặc hết hạn | 
+8 | Hệ Thống | ⚙ Cập nhật payment=SUCCESS, lưu vnp_TransactionNo, bank_code, paid_at | 
+9 | Hệ Thống | ◆ auto_confirm của cơ sở? | 
+9a | auto=1 | ⚙ booking → CONFIRMED, gửi notification 2 bên | 
+9b | auto=0 | ↩ booking → PENDING_CONFIRM, notification cho chủ sân duyệt | 
+10 | Hệ Thống | ⚙ Trả về {"RspCode":"00","Message":"Confirm Success"} cho VNPay | Bắt buộc, VNPay sẽ retry nếu không nhận
+11 | Kết quả | ✓ Giao dịch hoàn tất, booking tiếp tục luồng xác nhận | 
+Trạng Thái Hiện Tại | Trạng Thái Kế Tiếp | Điều Kiện Chuyển | Workflow
+PENDING_PAYMENT | CONFIRMED | VNPay IPN thành công + auto_confirm=1 | WF-02 Bước 11a
+PENDING_PAYMENT | PENDING_CONFIRM | VNPay IPN thành công + auto_confirm=0 | WF-02 Bước 11b
+PENDING_PAYMENT | (tự hủy) | Không thanh toán sau 15 phút → scheduled job xóa | WF-02 Bước 8a
+PENDING_CONFIRM | CONFIRMED | Chủ sân xác nhận thủ công | WF-03 Bước 5a
+PENDING_CONFIRM | REJECTED | Chủ sân từ chối + lý do → hoàn tiền tự động | WF-03 Bước 5b
+CONFIRMED | CHECKED_IN | Chủ sân check-in khi khách đến sân | WF-04 Bước 7
+CONFIRMED | CANCELLED | Khách hủy (trước hạn → hoàn tiền / quá hạn → mất tiền) | WF-06
+CHECKED_IN | COMPLETED | Hết giờ thi đấu → scheduled job tự chuyển | WF-04 Bước 10
+COMPLETED | (terminal) | Trạng thái cuối, không thể thay đổi. Cho phép đánh giá. | WF-05
+CANCELLED | (terminal) | Trạng thái cuối, slot mở lại cho người khác đặt | WF-06 Bước 8
+REJECTED | (terminal) | Trạng thái cuối, tiền đã hoàn, slot mở lại | WF-03 Bước 6b
+Workflow |  | Workflow | Điều Kiện Kích Hoạt | Dữ Liệu Truyền
+WF-01 | → | WF-02 | Khách chọn slot → bắt đầu đặt sân | slot đã chọn
+WF-02 | → | WF-03 | auto_confirm=0 → chủ sân cần duyệt | booking PENDING_CONFIRM
+WF-02 | → | WF-04 | auto_confirm=1 → booking CONFIRMED sẵn sàng check-in | booking CONFIRMED
+WF-03 | → | WF-04 | Chủ sân xác nhận → booking CONFIRMED | booking CONFIRMED
+WF-04 | → | WF-05 | Booking COMPLETED → mở khóa đánh giá | booking COMPLETED
+WF-02 | → | WF-08 | Thanh toán VNPay → IPN callback | VNPay IPN trigger
+WF-08 | → | WF-02 | IPN xử lý xong → cập nhật trạng thái booking | payment SUCCESS/FAIL
+WF-06 | ⊕ | WF-02 | Hủy sân xảy ra song song với WF-04 (nếu hủy trước check-in) | booking CANCELLED
+WF-07 | → | WF-01 | Sau khi Admin APPROVE → cơ sở xuất hiện trong tìm kiếm | facility APPROVED
+Chỉ Số | Giá Trị
+Tổng số workflow | 8 workflows (WF-01 → WF-08)
+Tổng số bước (steps) | ~80 bước trong tất cả workflows
+Tác nhân tham gia | 4 tác nhân: Khách Hàng, Chủ Sân, Admin, VNPay (External)
+Số luồng phân nhánh (Decision) | 15 điểm quyết định phân nhánh
+Số luồng thay thế (Alt) | 12 luồng thay thế (màu cam)
+Số luồng ngoại lệ (Exception) | 8 luồng lỗi/ngoại lệ (màu đỏ)
+Workflow phức tạp nhất | WF-08: VNPay IPN (11 bước, 5 decision points)
+Workflow dài nhất | WF-02: Đặt Sân & Thanh Toán (15 bước + phân nhánh)
+Trạng thái booking | 11 transitions trong FSM (PENDING_PAYMENT → COMPLETED)
+API liên quan | 38 APIs được liên kết trong các workflow

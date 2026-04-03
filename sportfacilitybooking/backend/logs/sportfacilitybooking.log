@@ -1,0 +1,306 @@
+2026-04-03T13:10:29.917+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] g.i.o.s.SportfacilitybookingApplication  : Starting SportfacilitybookingApplication using Java 24.0.2 with PID 6412 (E:\BTL_KTPM\Demo\sportfacilitybooking\backend\target\classes started by Duc in E:\BTL_KTPM\Demo\sportfacilitybooking\backend)
+2026-04-03T13:10:29.927+07:00 DEBUG 6412 --- [sportfacilitybooking] [restartedMain] g.i.o.s.SportfacilitybookingApplication  : Running with Spring Boot v4.0.4, Spring v7.0.6
+2026-04-03T13:10:29.929+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] g.i.o.s.SportfacilitybookingApplication  : The following 1 profile is active: "dev"
+2026-04-03T13:10:29.997+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-04-03T13:10:29.998+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-04-03T13:10:31.006+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-03T13:10:31.111+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 86 ms. Found 12 JPA repository interfaces.
+2026-04-03T13:10:31.951+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-04-03T13:10:31.998+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-03T13:10:32.000+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.18]
+2026-04-03T13:10:32.172+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2172 ms
+2026-04-03T13:10:32.384+07:00 DEBUG 6412 --- [sportfacilitybooking] [restartedMain] g.i.o.s.config.JwtAuthenticationFilter   : Filter 'jwtAuthenticationFilter' configured for use
+2026-04-03T13:10:32.808+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-04-03T13:10:32.895+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-04-03T13:10:33.395+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-04-03T13:10:33.432+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-03T13:10:33.849+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection ConnectionID:1 ClientConnectionId: 84115ba7-9716-4030-929d-4b92b00f7974
+2026-04-03T13:10:33.851+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-04-03T13:10:34.004+07:00  WARN 6412 --- [sportfacilitybooking] [restartedMain] org.hibernate.orm.deprecation            : HHH90000025: SQLServerDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-04-03T13:10:34.042+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:sqlserver://DUCK:1433;concatNullYieldsNull=ON;quotedIdentifier=ON;connectRetryInterval=10;connectRetryCount=1;maxResultBuffer=-1;sendTemporalDataTypesAsStringForBulkCopy=true;delayLoadingLobs=true;useFmtOnly=false;vectorTypeSupport=v1;cacheBulkCopyMetadata=false;bulkCopyForBatchInsertAllowEncryptedValueModifications=false;bulkCopyForBatchInsertTableLock=false;bulkCopyForBatchInsertKeepNulls=false;bulkCopyForBatchInsertKeepIdentity=false;bulkCopyForBatchInsertFireTriggers=false;bulkCopyForBatchInsertCheckConstraints=false;bulkCopyForBatchInsertBatchSize=0;useBulkCopyForBatchInsert=false;cancelQueryTimeout=-1;sslProtocol=TLS;calcBigDecimalPrecision=false;useDefaultJaasConfig=false;jaasConfigurationName=SQLJDBCDriver;statementPoolingCacheSize=0;serverPreparedStatementDiscardThreshold=10;enablePrepareOnFirstPreparedStatementCall=false;fips=false;socketTimeout=0;authentication=NotSpecified;authenticationScheme=nativeAuthentication;xopenStates=false;datetimeParameterType=datetime2;sendTimeAsDatetime=true;replication=false;trustStoreType=JKS;trustServerCertificate=true;TransparentNetworkIPResolution=true;iPAddressPreference=IPv4First;serverNameAsACE=false;sendStringParametersAsUnicode=true;selectMethod=direct;responseBuffering=adaptive;queryTimeout=-1;packetSize=8000;multiSubnetFailover=false;loginTimeout=30;lockTimeout=-1;lastUpdateCount=true;useDefaultGSSCredential=false;prepareMethod=prepexec;encrypt=true;disableStatementPooling=true;databaseName=sportfacilitybooking_db;columnEncryptionSetting=Disabled;applicationName=Microsoft JDBC Driver for SQL Server;applicationIntent=readwrite;]
+	Database driver: Microsoft JDBC Driver 13.2 for SQL Server
+	Database dialect: SQLServerDialect
+	Database version: 16.0
+	Default catalog/schema: sportfacilitybooking_db/dbo
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 128
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-04-03T13:10:35.636+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-03T13:10:35.647+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-03T13:10:35.778+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-04-03T13:10:39.486+07:00  WARN 6412 --- [sportfacilitybooking] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-04-03T13:10:39.655+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-04-03T13:10:39.924+07:00 DEBUG 6412 --- [sportfacilitybooking] [restartedMain] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CorsFilter, LogoutFilter, JwtAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2026-04-03T13:10:40.686+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-04-03T13:10:40.700+07:00  INFO 6412 --- [sportfacilitybooking] [restartedMain] g.i.o.s.SportfacilitybookingApplication  : Started SportfacilitybookingApplication in 11.355 seconds (process running for 11.91)
+2026-04-03T13:10:42.486+07:00  INFO 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-03T13:10:42.487+07:00  INFO 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-03T13:10:42.490+07:00  INFO 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-04-03T13:10:42.507+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/notifications/latest
+2026-04-03T13:10:42.507+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/notifications/unread-count
+2026-04-03T13:10:42.507+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/facilities?page=0&size=6&search=
+2026-04-03T13:10:42.507+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/facilities?page=0&size=6&search=
+2026-04-03T13:10:42.548+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Securing GET /api/facilities?page=0&size=6&search=
+2026-04-03T13:10:42.548+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/unread-count
+2026-04-03T13:10:42.550+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/latest
+2026-04-03T13:10:42.662+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Secured GET /api/facilities?page=0&size=6&search=
+2026-04-03T13:10:42.662+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/unread-count
+2026-04-03T13:10:42.662+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/latest
+2026-04-03T13:10:43.204+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Securing GET /api/facilities?page=0&size=6&search=
+2026-04-03T13:10:43.219+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Secured GET /api/facilities?page=0&size=6&search=
+2026-04-03T13:11:12.425+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/latest
+2026-04-03T13:11:12.425+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-10] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/unread-count
+2026-04-03T13:11:12.431+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-10] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/unread-count
+2026-04-03T13:11:12.431+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/latest
+2026-04-03T13:11:38.177+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/facilities/1
+2026-04-03T13:11:38.177+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/facilities/1
+2026-04-03T13:11:38.185+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Securing GET /api/facilities/1
+2026-04-03T13:11:38.193+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Secured GET /api/facilities/1
+2026-04-03T13:11:38.273+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Securing GET /api/facilities/1
+2026-04-03T13:11:38.273+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/courts/facility/1
+2026-04-03T13:11:38.281+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Securing GET /api/courts/facility/1
+2026-04-03T13:11:38.288+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Secured GET /api/facilities/1
+2026-04-03T13:11:38.292+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Secured GET /api/courts/facility/1
+2026-04-03T13:11:38.352+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Securing GET /api/courts/facility/1
+2026-04-03T13:11:38.357+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/reviews/facility/1?page=0&size=10
+2026-04-03T13:11:38.362+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Secured GET /api/courts/facility/1
+2026-04-03T13:11:38.366+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-10] o.s.security.web.FilterChainProxy        : Securing GET /api/reviews/facility/1?page=0&size=10
+2026-04-03T13:11:38.370+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-10] o.s.security.web.FilterChainProxy        : Secured GET /api/reviews/facility/1?page=0&size=10
+2026-04-03T13:11:38.431+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Securing GET /api/reviews/facility/1?page=0&size=10
+2026-04-03T13:11:38.438+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Secured GET /api/reviews/facility/1?page=0&size=10
+2026-04-03T13:11:42.423+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/latest
+2026-04-03T13:11:42.423+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/unread-count
+2026-04-03T13:11:42.432+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/unread-count
+2026-04-03T13:11:42.432+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/latest
+2026-04-03T13:12:13.268+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/latest
+2026-04-03T13:12:13.268+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/unread-count
+2026-04-03T13:12:13.268+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/unread-count
+2026-04-03T13:12:13.268+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/latest
+2026-04-03T13:12:42.848+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/unread-count
+2026-04-03T13:12:42.848+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/latest
+2026-04-03T13:12:42.865+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/latest
+2026-04-03T13:12:42.865+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/unread-count
+2026-04-03T13:13:13.272+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/unread-count
+2026-04-03T13:13:13.272+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-10] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/latest
+2026-04-03T13:13:13.272+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/unread-count
+2026-04-03T13:13:13.272+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-10] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/latest
+2026-04-03T13:13:43.271+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/unread-count
+2026-04-03T13:13:43.272+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/latest
+2026-04-03T13:13:43.276+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/latest
+2026-04-03T13:13:43.276+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/unread-count
+2026-04-03T13:14:13.270+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/latest
+2026-04-03T13:14:13.270+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/unread-count
+2026-04-03T13:14:13.277+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/latest
+2026-04-03T13:14:13.277+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/unread-count
+2026-04-03T13:14:52.526+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/unread-count
+2026-04-03T13:14:52.526+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/latest
+2026-04-03T13:14:52.531+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/unread-count
+2026-04-03T13:14:52.531+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/latest
+2026-04-03T13:15:00.100+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Securing GET /api/facilities?page=0&size=6&search=
+2026-04-03T13:15:00.108+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Secured GET /api/facilities?page=0&size=6&search=
+2026-04-03T13:15:00.155+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Securing GET /api/facilities?page=0&size=6&search=
+2026-04-03T13:15:00.162+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Secured GET /api/facilities?page=0&size=6&search=
+2026-04-03T13:15:03.942+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/bookings/my-bookings?page=0&size=10
+2026-04-03T13:15:03.943+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-10] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/bookings/my-bookings?page=0&size=10
+2026-04-03T13:15:03.948+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Securing GET /api/bookings/my-bookings?page=0&size=10
+2026-04-03T13:15:03.956+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Secured GET /api/bookings/my-bookings?page=0&size=10
+2026-04-03T13:15:03.956+07:00  INFO 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] g.i.o.s.controller.BookingController     : [API] GET /api/bookings/my-bookings - Customer ID: 2, Page: 0, Size: 10
+2026-04-03T13:15:04.010+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Securing GET /api/bookings/my-bookings?page=0&size=10
+2026-04-03T13:15:04.014+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Secured GET /api/bookings/my-bookings?page=0&size=10
+2026-04-03T13:15:04.016+07:00  INFO 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] g.i.o.s.controller.BookingController     : [API] GET /api/bookings/my-bookings - Customer ID: 2, Page: 0, Size: 10
+2026-04-03T13:15:07.819+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Securing GET /api/facilities?page=0&size=6&search=
+2026-04-03T13:15:07.828+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Secured GET /api/facilities?page=0&size=6&search=
+2026-04-03T13:15:07.852+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Securing GET /api/facilities?page=0&size=6&search=
+2026-04-03T13:15:07.857+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Secured GET /api/facilities?page=0&size=6&search=
+2026-04-03T13:15:09.741+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Securing GET /api/facilities/1
+2026-04-03T13:15:09.753+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Secured GET /api/facilities/1
+2026-04-03T13:15:09.767+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Securing GET /api/facilities/1
+2026-04-03T13:15:09.773+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Securing GET /api/courts/facility/1
+2026-04-03T13:15:09.774+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Secured GET /api/facilities/1
+2026-04-03T13:15:09.774+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Secured GET /api/courts/facility/1
+2026-04-03T13:15:09.792+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Securing GET /api/courts/facility/1
+2026-04-03T13:15:09.795+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Securing GET /api/reviews/facility/1?page=0&size=10
+2026-04-03T13:15:09.795+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Secured GET /api/courts/facility/1
+2026-04-03T13:15:09.801+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Secured GET /api/reviews/facility/1?page=0&size=10
+2026-04-03T13:15:09.815+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-10] o.s.security.web.FilterChainProxy        : Securing GET /api/reviews/facility/1?page=0&size=10
+2026-04-03T13:15:09.823+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-10] o.s.security.web.FilterChainProxy        : Secured GET /api/reviews/facility/1?page=0&size=10
+2026-04-03T13:15:11.559+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/courts/1
+2026-04-03T13:15:11.559+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/courts/1
+2026-04-03T13:15:11.565+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Securing GET /api/courts/1
+2026-04-03T13:15:11.571+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Secured GET /api/courts/1
+2026-04-03T13:15:11.582+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Securing GET /api/courts/1
+2026-04-03T13:15:11.588+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Securing GET /api/facilities/1
+2026-04-03T13:15:11.588+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Secured GET /api/courts/1
+2026-04-03T13:15:11.593+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Secured GET /api/facilities/1
+2026-04-03T13:15:11.604+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Securing GET /api/facilities/1
+2026-04-03T13:15:11.607+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/timeslots/court/1
+2026-04-03T13:15:11.607+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Secured GET /api/facilities/1
+2026-04-03T13:15:11.607+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Securing GET /api/timeslots/court/1
+2026-04-03T13:15:11.614+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Secured GET /api/timeslots/court/1
+2026-04-03T13:15:11.634+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Securing GET /api/timeslots/court/1
+2026-04-03T13:15:11.643+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Secured GET /api/timeslots/court/1
+2026-04-03T13:15:12.412+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/unread-count
+2026-04-03T13:15:12.412+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-10] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/latest
+2026-04-03T13:15:12.418+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-10] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/latest
+2026-04-03T13:15:12.419+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/unread-count
+2026-04-03T13:15:16.113+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/bookings
+2026-04-03T13:15:16.119+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Securing POST /api/bookings
+2026-04-03T13:15:16.121+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Secured POST /api/bookings
+2026-04-03T13:15:16.224+07:00  INFO 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] g.i.o.s.controller.BookingController     : [API] POST /api/bookings - Creating booking for customer: 2
+2026-04-03T13:15:16.343+07:00  INFO 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] g.i.o.s.controller.BookingController     : [API] Booking created successfully: group6.it.ou.sportfacilitybooking.dto.BookingDTO@4bea5ae6
+2026-04-03T13:15:17.576+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Securing GET /api/bookings/my-bookings?page=0&size=10
+2026-04-03T13:15:17.581+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Secured GET /api/bookings/my-bookings?page=0&size=10
+2026-04-03T13:15:17.587+07:00  INFO 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] g.i.o.s.controller.BookingController     : [API] GET /api/bookings/my-bookings - Customer ID: 2, Page: 0, Size: 10
+2026-04-03T13:15:17.640+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Securing GET /api/bookings/my-bookings?page=0&size=10
+2026-04-03T13:15:17.640+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Secured GET /api/bookings/my-bookings?page=0&size=10
+2026-04-03T13:15:17.640+07:00  INFO 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] g.i.o.s.controller.BookingController     : [API] GET /api/bookings/my-bookings - Customer ID: 2, Page: 0, Size: 10
+2026-04-03T13:15:42.411+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/unread-count
+2026-04-03T13:15:42.411+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/latest
+2026-04-03T13:15:42.418+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/latest
+2026-04-03T13:15:42.418+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/unread-count
+2026-04-03T13:15:51.945+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/payments/6/vnpay?returnUrl=http:%2F%2Flocalhost:3000%2Fpayment%2Fvnpay-return
+2026-04-03T13:15:51.945+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Securing POST /api/payments/6/vnpay?returnUrl=http:%2F%2Flocalhost:3000%2Fpayment%2Fvnpay-return
+2026-04-03T13:15:51.953+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Secured POST /api/payments/6/vnpay?returnUrl=http:%2F%2Flocalhost:3000%2Fpayment%2Fvnpay-return
+2026-04-03T13:16:09.897+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-10] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/unread-count
+2026-04-03T13:16:09.897+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Securing GET /api/bookings/my-bookings?page=0&size=10
+2026-04-03T13:16:09.897+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/latest
+2026-04-03T13:16:09.904+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-10] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/unread-count
+2026-04-03T13:16:09.904+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Secured GET /api/bookings/my-bookings?page=0&size=10
+2026-04-03T13:16:09.905+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/latest
+2026-04-03T13:16:09.905+07:00  INFO 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] g.i.o.s.controller.BookingController     : [API] GET /api/bookings/my-bookings - Customer ID: 2, Page: 0, Size: 10
+2026-04-03T13:16:09.953+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Securing GET /api/bookings/my-bookings?page=0&size=10
+2026-04-03T13:16:09.955+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Secured GET /api/bookings/my-bookings?page=0&size=10
+2026-04-03T13:16:09.960+07:00  INFO 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] g.i.o.s.controller.BookingController     : [API] GET /api/bookings/my-bookings - Customer ID: 2, Page: 0, Size: 10
+2026-04-03T13:16:17.310+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/notifications/read-all
+2026-04-03T13:16:17.312+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Securing PUT /api/notifications/read-all
+2026-04-03T13:16:17.312+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Secured PUT /api/notifications/read-all
+2026-04-03T13:16:24.419+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/facilities/owner/2
+2026-04-03T13:16:24.419+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/facilities/owner/2
+2026-04-03T13:16:24.419+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/sport-types
+2026-04-03T13:16:24.421+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/sport-types
+2026-04-03T13:16:24.423+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Securing GET /api/sport-types
+2026-04-03T13:16:24.423+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-10] o.s.security.web.FilterChainProxy        : Securing GET /api/facilities/owner/2
+2026-04-03T13:16:24.430+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Secured GET /api/sport-types
+2026-04-03T13:16:24.431+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-10] o.s.security.web.FilterChainProxy        : Secured GET /api/facilities/owner/2
+2026-04-03T13:16:24.469+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Securing GET /api/sport-types
+2026-04-03T13:16:24.477+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Secured GET /api/sport-types
+2026-04-03T13:16:24.483+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Securing GET /api/facilities/owner/2
+2026-04-03T13:16:24.483+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Securing GET /api/courts/facility/1
+2026-04-03T13:16:24.483+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Secured GET /api/facilities/owner/2
+2026-04-03T13:16:24.493+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Secured GET /api/courts/facility/1
+2026-04-03T13:16:24.522+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Securing GET /api/courts/facility/1
+2026-04-03T13:16:24.522+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/courts/facility/2
+2026-04-03T13:16:24.522+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Secured GET /api/courts/facility/1
+2026-04-03T13:16:24.527+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Securing GET /api/courts/facility/2
+2026-04-03T13:16:24.527+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Secured GET /api/courts/facility/2
+2026-04-03T13:16:24.537+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Securing GET /api/courts/facility/2
+2026-04-03T13:16:24.543+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/courts/facility/3
+2026-04-03T13:16:24.543+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Securing GET /api/courts/facility/3
+2026-04-03T13:16:24.543+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Secured GET /api/courts/facility/2
+2026-04-03T13:16:24.551+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Secured GET /api/courts/facility/3
+2026-04-03T13:16:24.553+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-10] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/courts/facility/4
+2026-04-03T13:16:24.553+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Securing GET /api/courts/facility/3
+2026-04-03T13:16:24.569+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Securing GET /api/courts/facility/4
+2026-04-03T13:16:24.569+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Secured GET /api/courts/facility/3
+2026-04-03T13:16:24.569+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Secured GET /api/courts/facility/4
+2026-04-03T13:16:24.585+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Securing GET /api/courts/facility/4
+2026-04-03T13:16:24.585+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/bookings/owner/all-bookings?page=0&size=100
+2026-04-03T13:16:24.597+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Securing GET /api/bookings/owner/all-bookings?page=0&size=100
+2026-04-03T13:16:24.597+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Secured GET /api/courts/facility/4
+2026-04-03T13:16:24.604+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Secured GET /api/bookings/owner/all-bookings?page=0&size=100
+2026-04-03T13:16:24.604+07:00  INFO 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] g.i.o.s.controller.BookingController     : [API] GET /api/bookings/owner/all-bookings - Owner ID: 2, Page: 0, Size: 100
+2026-04-03T13:16:24.645+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Securing GET /api/bookings/owner/all-bookings?page=0&size=100
+2026-04-03T13:16:24.654+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Secured GET /api/bookings/owner/all-bookings?page=0&size=100
+2026-04-03T13:16:24.654+07:00  INFO 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] g.i.o.s.controller.BookingController     : [API] GET /api/bookings/owner/all-bookings - Owner ID: 2, Page: 0, Size: 100
+2026-04-03T13:16:40.278+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/unread-count
+2026-04-03T13:16:40.278+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/latest
+2026-04-03T13:16:40.282+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/unread-count
+2026-04-03T13:16:40.282+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/latest
+2026-04-03T13:17:10.269+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-10] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/unread-count
+2026-04-03T13:17:10.269+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/latest
+2026-04-03T13:17:10.278+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/latest
+2026-04-03T13:17:10.278+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-10] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/unread-count
+2026-04-03T13:17:40.265+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/unread-count
+2026-04-03T13:17:40.265+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/latest
+2026-04-03T13:17:40.269+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/latest
+2026-04-03T13:17:40.270+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/unread-count
+2026-04-03T13:18:09.887+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/unread-count
+2026-04-03T13:18:09.887+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/latest
+2026-04-03T13:18:09.890+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/latest
+2026-04-03T13:18:09.891+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/unread-count
+2026-04-03T13:18:39.889+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/latest
+2026-04-03T13:18:39.889+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/unread-count
+2026-04-03T13:18:39.896+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/latest
+2026-04-03T13:18:39.896+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/unread-count
+2026-04-03T13:19:02.273+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-10] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/facilities?ownerId=2
+2026-04-03T13:19:02.275+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Securing POST /api/facilities?ownerId=2
+2026-04-03T13:19:02.280+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Secured POST /api/facilities?ownerId=2
+2026-04-03T13:19:02.378+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Securing GET /api/facilities/owner/2
+2026-04-03T13:19:02.385+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Secured GET /api/facilities/owner/2
+2026-04-03T13:19:02.413+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Securing GET /api/courts/facility/1
+2026-04-03T13:19:02.417+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Secured GET /api/courts/facility/1
+2026-04-03T13:19:02.448+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Securing GET /api/courts/facility/2
+2026-04-03T13:19:02.456+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Secured GET /api/courts/facility/2
+2026-04-03T13:19:02.469+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Securing GET /api/courts/facility/3
+2026-04-03T13:19:02.482+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Secured GET /api/courts/facility/3
+2026-04-03T13:19:02.502+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Securing GET /api/courts/facility/4
+2026-04-03T13:19:02.508+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Secured GET /api/courts/facility/4
+2026-04-03T13:19:02.523+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/courts/facility/5
+2026-04-03T13:19:02.529+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Securing GET /api/courts/facility/5
+2026-04-03T13:19:02.537+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Secured GET /api/courts/facility/5
+2026-04-03T13:19:02.558+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Securing GET /api/bookings/owner/all-bookings?page=0&size=100
+2026-04-03T13:19:02.567+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Secured GET /api/bookings/owner/all-bookings?page=0&size=100
+2026-04-03T13:19:02.567+07:00  INFO 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] g.i.o.s.controller.BookingController     : [API] GET /api/bookings/owner/all-bookings - Owner ID: 2, Page: 0, Size: 100
+2026-04-03T13:19:15.051+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-10] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/auth/login
+2026-04-03T13:19:15.051+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Securing POST /api/auth/login
+2026-04-03T13:19:15.051+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2026-04-03T13:19:15.051+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Secured POST /api/auth/login
+2026-04-03T13:19:15.079+07:00  INFO 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] g.i.o.s.controller.AuthController        : [API] POST /api/auth/login - Email: duc@gmail.com
+2026-04-03T13:19:15.079+07:00  INFO 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] g.i.o.s.service.AuthService              : [LOGIN] Attempting login for email: duc@gmail.com
+2026-04-03T13:19:15.086+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] g.i.o.s.service.AuthService              : [LOGIN] User found: duc@gmail.com (ID: 1)
+2026-04-03T13:19:15.190+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] g.i.o.s.service.AuthService              : [LOGIN] Password verification result: true
+2026-04-03T13:19:15.190+07:00  INFO 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] g.i.o.s.service.AuthService              : [LOGIN] Login successful for user: duc@gmail.com (ID: 1)
+2026-04-03T13:19:15.225+07:00  INFO 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] g.i.o.s.controller.AuthController        : [API] Login successful for: duc@gmail.com
+2026-04-03T13:19:15.252+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/facilities/admin/all?page=0&size=100
+2026-04-03T13:19:15.252+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/unread-count
+2026-04-03T13:19:15.252+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/latest
+2026-04-03T13:19:15.255+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/users?page=0&size=100
+2026-04-03T13:19:15.255+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/facilities/admin/all?page=0&size=100
+2026-04-03T13:19:15.255+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/sport-types/all
+2026-04-03T13:19:15.255+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/users?page=0&size=100
+2026-04-03T13:19:15.259+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/latest
+2026-04-03T13:19:15.259+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/unread-count
+2026-04-03T13:19:15.260+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/sport-types/all
+2026-04-03T13:19:15.262+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-10] o.s.security.web.FilterChainProxy        : Securing GET /api/facilities/admin/all?page=0&size=100
+2026-04-03T13:19:15.265+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Securing GET /api/sport-types/all
+2026-04-03T13:19:15.265+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Securing GET /api/users?page=0&size=100
+2026-04-03T13:19:15.267+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-10] o.s.security.web.FilterChainProxy        : Secured GET /api/facilities/admin/all?page=0&size=100
+2026-04-03T13:19:15.268+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Secured GET /api/users?page=0&size=100
+2026-04-03T13:19:15.268+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Secured GET /api/sport-types/all
+2026-04-03T13:19:15.294+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Securing GET /api/sport-types/all
+2026-04-03T13:19:15.294+07:00  WARN 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] ration$PageModule$WarningLoggingModifier : Serializing PageImpl instances as-is is not supported, meaning that there is no guarantee about the stability of the resulting JSON structure!
+	For a stable JSON structure, please use Spring Data's PagedModel (globally via @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO))
+	or Spring HATEOAS and Spring Data's PagedResourcesAssembler as documented in https://docs.spring.io/spring-data/commons/reference/repositories/core-extensions.html#core.web.pageables.
+
+2026-04-03T13:19:15.294+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Secured GET /api/sport-types/all
+2026-04-03T13:19:15.302+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Securing GET /api/users?page=0&size=100
+2026-04-03T13:19:15.302+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-9] o.s.security.web.FilterChainProxy        : Secured GET /api/users?page=0&size=100
+2026-04-03T13:19:15.318+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Securing GET /api/facilities/admin/all?page=0&size=100
+2026-04-03T13:19:15.318+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-4] o.s.security.web.FilterChainProxy        : Secured GET /api/facilities/admin/all?page=0&size=100
+2026-04-03T13:19:33.738+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-5] o.s.security.web.FilterChainProxy        : Securing OPTIONS /api/facilities/5/reject?adminId=1&reason=san%20xau
+2026-04-03T13:19:33.745+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Securing POST /api/facilities/5/reject?adminId=1&reason=san%20xau
+2026-04-03T13:19:33.749+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-6] o.s.security.web.FilterChainProxy        : Secured POST /api/facilities/5/reject?adminId=1&reason=san%20xau
+2026-04-03T13:19:33.808+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Securing GET /api/sport-types/all
+2026-04-03T13:19:33.808+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Securing GET /api/facilities/admin/all?page=0&size=100
+2026-04-03T13:19:33.808+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Securing GET /api/users?page=0&size=100
+2026-04-03T13:19:33.812+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-1] o.s.security.web.FilterChainProxy        : Secured GET /api/sport-types/all
+2026-04-03T13:19:33.812+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-8] o.s.security.web.FilterChainProxy        : Secured GET /api/users?page=0&size=100
+2026-04-03T13:19:33.812+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-2] o.s.security.web.FilterChainProxy        : Secured GET /api/facilities/admin/all?page=0&size=100
+2026-04-03T13:19:45.279+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/latest
+2026-04-03T13:19:45.279+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Securing GET /api/notifications/unread-count
+2026-04-03T13:19:45.286+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-7] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/unread-count
+2026-04-03T13:19:45.286+07:00 DEBUG 6412 --- [sportfacilitybooking] [http-nio-8081-exec-3] o.s.security.web.FilterChainProxy        : Secured GET /api/notifications/latest

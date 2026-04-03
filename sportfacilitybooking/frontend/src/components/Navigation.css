@@ -1,0 +1,93 @@
+.navbar-custom {
+  background: linear-gradient(90deg, #1a1a2e 0%, #16213e 100%);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  border-bottom: 3px solid #00d4ff;
+}
+
+.navbar-brand-custom {
+  font-size: 1.5rem;
+  color: #00d4ff !important;
+}
+
+.navbar-brand-custom:hover {
+  color: #00e5ff !important;
+}
+
+.nav-link-custom {
+  color: #ffffff !important;
+  font-weight: 500;
+  margin: 0 0.5rem;
+  position: relative;
+}
+
+.nav-link-custom:hover {
+  color: #00d4ff !important;
+}
+
+.btn-logout {
+  background: rgba(0, 212, 255, 0.1);
+  border-color: #00d4ff;
+  color: #00d4ff;
+  font-weight: 600;
+}
+
+.btn-logout:hover {
+  background: #00d4ff;
+  color: #1a1a2e;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+}
+
+.username-dropdown .dropdown-toggle,
+#user-profile-dropdown {
+  color: #ffffff !important;
+}
+
+.notification-title {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: #ffffff;
+}
+
+.notification-badge {
+  margin-left: 6px;
+  font-size: 0.65rem;
+}
+
+.notification-dropdown .dropdown-menu {
+  min-width: 360px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.notification-item {
+  white-space: normal;
+  border-left: 3px solid transparent;
+}
+
+.notification-item.is-unread {
+  background: rgba(0, 212, 255, 0.08);
+  border-left-color: #00d4ff;
+}
+
+.notification-item-title {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.notification-item-message {
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+
+.mark-all-btn {
+  border: none;
+  background: transparent;
+  color: #0d6efd;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.mark-all-btn:hover {
+  text-decoration: underline;
+}

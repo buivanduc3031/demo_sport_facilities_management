@@ -1,0 +1,885 @@
+{
+  "info": {
+    "_postman_id": "sportfacilitybooking-api-collection",
+    "name": "Sport Facility Booking - Complete API",
+    "description": "Complete API Collection for Sport Facility Booking System - 38 Endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Authentication (3 endpoints)",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer1@example.com\",\n  \"password\": \"Password123!\",\n  \"fullName\": \"John Doe\",\n  \"phone\": \"0912345678\",\n  \"role\": \"CUSTOMER\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer1@example.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/change-password?userId=1&oldPassword=Password123!&newPassword=NewPassword456!",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "change-password"],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "1"
+                },
+                {
+                  "key": "oldPassword",
+                  "value": "Password123!"
+                },
+                {
+                  "key": "newPassword",
+                  "value": "NewPassword456!"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. User Management (4 endpoints)",
+      "item": [
+        {
+          "name": "Get User Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update User Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"John Updated\",\n  \"phone\": \"0987654321\",\n  \"avatarUrl\": \"https://example.com/avatar.jpg\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get All Users (Paginated)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users?page=0&size=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Deactivate User",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Facility Management (6 endpoints)",
+      "item": [
+        {
+          "name": "Search Facilities (Public)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/facilities?keyword=football&district=1&city=HoChiMinh",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "facilities"],
+              "query": [
+                {
+                  "key": "keyword",
+                  "value": "football"
+                },
+                {
+                  "key": "district",
+                  "value": "1"
+                },
+                {
+                  "key": "city",
+                  "value": "HoChiMinh"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Facility Detail (Public)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/facilities/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "facilities", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Facility (Owner)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"New Facility\",\n  \"address\": \"123 Main St\",\n  \"district\": \"D1\",\n  \"city\": \"HCM\",\n  \"latitude\": 10.7769,\n  \"longitude\": 106.7009,\n  \"phone\": \"0912345678\",\n  \"description\": \"Professional sports facility\",\n  \"openTime\": \"06:00:00\",\n  \"closeTime\": \"22:00:00\",\n  \"commissionRate\": 5.0\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/facilities?ownerId=2",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "facilities"],
+              "query": [
+                {
+                  "key": "ownerId",
+                  "value": "2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Facility (Owner)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Facility Name\",\n  \"description\": \"Updated description\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/facilities/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "facilities", "1"]
+            }
+          }
+        },
+        {
+          "name": "Approve Facility (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/facilities/1/approve?adminId=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "facilities", "1", "approve"],
+              "query": [
+                {
+                  "key": "adminId",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reject Facility (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/facilities/1/reject?adminId=1&reason=Not meeting standards",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "facilities", "1", "reject"],
+              "query": [
+                {
+                  "key": "adminId",
+                  "value": "1"
+                },
+                {
+                  "key": "reason",
+                  "value": "Not meeting standards"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Court Management (4 endpoints)",
+      "item": [
+        {
+          "name": "Get Courts by Facility (Public)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/courts/facility/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courts", "facility", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Court Detail (Public)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/courts/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courts", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Court",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"facilityId\": 1,\n  \"sportTypeId\": 1,\n  \"name\": \"Court A\",\n  \"description\": \"Professional court\",\n  \"surfaceType\": \"Concrete\",\n  \"isIndoor\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/courts",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courts"]
+            }
+          }
+        },
+        {
+          "name": "Update Court",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Court A Updated\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/courts/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "courts", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Time Slot Management (4 endpoints)",
+      "item": [
+        {
+          "name": "Get Time Slots by Court",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/timeslots/court/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "timeslots", "court", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Time Slot",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courtId\": 1,\n  \"dayOfWeek\": 1,\n  \"startTime\": \"06:00:00\",\n  \"endTime\": \"07:00:00\",\n  \"price\": 100000,\n  \"depositRate\": 30.0\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/timeslots",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "timeslots"]
+            }
+          }
+        },
+        {
+          "name": "Update Time Slot",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 120000,\n  \"depositRate\": 25.0\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/timeslots/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "timeslots", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Time Slot",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/timeslots/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "timeslots", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Booking Management (5 endpoints)",
+      "item": [
+        {
+          "name": "List Bookings (Get Endpoint)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/bookings",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bookings"]
+            }
+          }
+        },
+        {
+          "name": "Create Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courtId\": 1,\n  \"timeSlotId\": 1,\n  \"bookingDate\": \"2026-04-01\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/bookings?customerId=4",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bookings"],
+              "query": [
+                {
+                  "key": "customerId",
+                  "value": "4"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Booking by Code",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/bookings/code/SB-1704067200000-abc123",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bookings", "code", "SB-1704067200000-abc123"]
+            }
+          }
+        },
+        {
+          "name": "Get My Bookings (Customer)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/bookings/my-bookings?customerId=4&page=0&size=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bookings", "my-bookings"],
+              "query": [
+                {
+                  "key": "customerId",
+                  "value": "4"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Confirm Booking (Owner)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/bookings/1/confirm?ownerId=2",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bookings", "1", "confirm"],
+              "query": [
+                {
+                  "key": "ownerId",
+                  "value": "2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cancel Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/bookings/1/cancel?reason=Emergency",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bookings", "1", "cancel"],
+              "query": [
+                {
+                  "key": "reason",
+                  "value": "Emergency"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Payment Management (4 endpoints)",
+      "item": [
+        {
+          "name": "Create VNPay Payment URL",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/payments/1/vnpay?returnUrl=http://localhost:3000/payment/success",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "payments", "1", "vnpay"],
+              "query": [
+                {
+                  "key": "returnUrl",
+                  "value": "http://localhost:3000/payment/success"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "VNPay IPN Callback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vnp_TxnRef\": \"test-txn-ref\",\n  \"vnp_ResponseCode\": \"00\",\n  \"vnp_TransactionNo\": \"12345\",\n  \"vnp_BankCode\": \"NCB\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/payments/vnpay/ipn",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "payments", "vnpay", "ipn"]
+            }
+          }
+        },
+        {
+          "name": "Get Payments by Booking",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/payments/booking/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "payments", "booking", "1"]
+            }
+          }
+        },
+        {
+          "name": "Process Refund",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/payments/1/refund",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "payments", "1", "refund"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Check-In Management (2 endpoints)",
+      "item": [
+        {
+          "name": "Check In",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"Customer arrived on time\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/checkins?bookingId=1&checkedByUserId=2",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "checkins"],
+              "query": [
+                {
+                  "key": "bookingId",
+                  "value": "1"
+                },
+                {
+                  "key": "checkedByUserId",
+                  "value": "2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Check-In Record",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/checkins/booking/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "checkins", "booking", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Review Management (3 endpoints)",
+      "item": [
+        {
+          "name": "Create Review",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 5,\n  \"comment\": \"Excellent facility and service!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reviews?bookingId=1&customerId=4",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reviews"],
+              "query": [
+                {
+                  "key": "bookingId",
+                  "value": "1"
+                },
+                {
+                  "key": "customerId",
+                  "value": "4"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Reviews by Facility (Public)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/reviews/facility/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reviews", "facility", "1"]
+            }
+          }
+        },
+        {
+          "name": "Reply to Review (Owner)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reviews/1/reply?reply=Thank you for your review!",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reviews", "1", "reply"],
+              "query": [
+                {
+                  "key": "reply",
+                  "value": "Thank you for your review!"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Admin (1 endpoint)",
+      "item": [
+        {
+          "name": "Health Check (Public)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "health"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "email",
+      "value": "customer1@example.com",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "Password123!",
+      "type": "string"
+    },
+    {
+      "key": "auth",
+      "value": "Y3VzdG9tZXIxQGV4YW1wbGUuY29tOlBhc3N3b3JkMTIzIQ==",
+      "type": "string"
+    }
+  ]
+}
